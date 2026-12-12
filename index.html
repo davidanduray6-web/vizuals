@@ -4624,7 +4624,10 @@ vec3 glass(vec2 uv,vec2 local,vec2 size,float sdf,float amount,float rim,float o
  float tint=1.-smoothstep(-feather,feather,edgeDistance);
  c=mix(c,barTint,tint*mix(1.,.72,lensPass));
  
- float lum=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(lum),c,1.08)*1.04;c=mix(c,vec3(1.),opacity*.10);
+ // Mantener el color real bajo la lente. Solo la barra base conserva su acabado.
+ if(lensPass<.5){
+  float lum=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(lum),c,1.08)*1.04;c=mix(c,vec3(1.),opacity*.10);
+ }
  // Luz superior izquierda, reflejo inferior y líneas interna y externa.
  vec2 lightDir=vec2(cos(angle),sin(angle));float facing=dot(normal,lightDir);float line=(1.-smoothstep(outline*pixelRatio*.45,outline*pixelRatio*1.2,abs(sdf)));c+=rim*line*(.10+.23*max(facing,0.)+.04*max(-facing,0.));return c;
 }
@@ -4634,7 +4637,10 @@ vec3 touchedGlass=glass(v,p,pill.zw,dp,baseRefr,baserim,basealpha,mix(pillblur*2
 float pillShadowD=cap(p+vec2(0.,2.*pixelRatio),pill.zw);float pillShadow=exp(-pow(max(pillShadowD,0.)/(15.*pixelRatio),2.))*(1.-mp)*.055*engaged;outc*=1.-pillShadow;vec3 gp=mix(vec3(.055,.057,.064),touchedGlass,engaged);outc=mix(outc,gp,mp);
 // Iconos: textura nítida y desplazamiento reducido, sin muestrear el desenfoque.
 float di=max(-dp,0.);float bw=max(1.,min(bezel*pixelRatio,pill.w*.95));float it=clamp(di/bw,0.,1.);float iu=1.-it;float dh2=pow(iu,3.)*pow(max(1.-pow(iu,4.),.001),-.75);float slope2=min(dh2*(thick*pixelRatio)/bw,8.);float ai=atan(slope2);float ar=asin(clamp(sin(ai)/ior,-1.,1.));float iconEdgeFade=smoothstep(0.,min(9.*pixelRatio,bw*.65),di);float movePx=min(thick*pixelRatio*tan(ai-ar)*mix(refr,baseRefr,engaged),3.0*pixelRatio)*iconEffect*refractIcon*engaged*(1.-smoothstep(.70,1.,it))*iconEdgeFade;movePx+=movingIcons*pixelRatio*5.0*(1.-smoothstep(.70,1.,it))*iconEdgeFade;vec2 iconUV=clamp(v-normalOut(p,pill.zw)*movePx/res,vec2(0.),vec2(1.));// Separación cromática sin desenfoque, limitada a la banda de la cápsula.
-vec2 chromaOffset=normalOut(p,pill.zw)*pixelRatio/res*iconChroma*chroma*.8*engaged*(1.-smoothstep(.65,1.,it))*iconEdgeFade;vec4 ico=texture2D(icontex,iconUV);vec4 ir=texture2D(icontex,clamp(iconUV+chromaOffset,0.,1.));vec4 ib=texture2D(icontex,clamp(iconUV-chromaOffset,0.,1.));float backLum=dot(texture2D(tex,v).rgb,vec3(.2126,.7152,.0722));vec3 selectedInk=mix(vec3(1.),vec3(.08),engaged*step(.55,backLum));vec3 iconColor=mix(vec3(ir.r,ico.g,ib.b),selectedInk,mp);outc=vec3(mix(outc.r,iconColor.r,ir.a),mix(outc.g,iconColor.g,ico.a),mix(outc.b,iconColor.b,ib.a));
+vec2 chromaOffset=normalOut(p,pill.zw)*pixelRatio/res*iconChroma*chroma*.8*engaged*(1.-smoothstep(.65,1.,it))*iconEdgeFade;vec4 ico=texture2D(icontex,iconUV);vec4 ir=texture2D(icontex,clamp(iconUV+chromaOffset,0.,1.));vec4 ib=texture2D(icontex,clamp(iconUV-chromaOffset,0.,1.)); 
+// El contraste se calcula sobre el vidrio ya compuesto y se aplica solo a las letras.
+float backLum=dot(outc,vec3(.2126,.7152,.0722));
+vec3 selectedInk=mix(vec3(1.),vec3(.08),smoothstep(.44,.56,backLum));vec3 iconColor=mix(vec3(ir.r,ico.g,ib.b),selectedInk,mp);outc=vec3(mix(outc.r,iconColor.r,ir.a),mix(outc.g,iconColor.g,ico.a),mix(outc.b,iconColor.b,ib.a));
 // Reflejo exterior de la barra por encima de los iconos.
 vec2 lightDir=vec2(cos(baseLightAngle),sin(baseLightAngle));float line=(1.-smoothstep(baseOutlineWidth*pixelRatio*.45,baseOutlineWidth*pixelRatio*2.8,abs(d)))*(1.-mp);
 float facing=dot(normalOut(b,bar.zw),lightDir);
@@ -4649,17 +4655,20 @@ let lastSurface='';
 function paint(w,h,r){
  const box=panelEl.getBoundingClientRect(),page=document.body.getBoundingClientRect();
  const dark=(document.documentElement.dataset.theme==='dark');
- const key=[w,h,dark,r.left-page.left,r.top-page.top,page.width,page.height,box.width,box.height].join('/');
+ // El fondo cambia durante la transición de tema. No conservar un fotograma del tema anterior.
+ const style=getComputedStyle(panelEl),panelColor=style.backgroundColor;
+ const pageColor=getComputedStyle(document.body).backgroundColor;
+ const key=[w,h,dark,panelColor,pageColor,r.left-page.left,r.top-page.top,page.width,page.height,box.width,box.height].join('/');
  if(key===lastSurface)return;
  lastSurface=key;
  if(dark)gl.uniform3f(tintLoc,52/255,55/255,62/255);
  else gl.uniform3f(tintLoc,242/255,242/255,246/255);
  const x=box.left-r.left,y=box.top-r.top;
- const style=getComputedStyle(panelEl),radius=parseFloat(style.borderTopLeftRadius);
+ const radius=parseFloat(style.borderTopLeftRadius);
  c.save();c.scale(w/r.width,h/r.height);
- c.fillStyle=getComputedStyle(document.body).backgroundColor;c.fillRect(0,0,r.width,r.height);
+ c.fillStyle=pageColor;c.fillRect(0,0,r.width,r.height);
  c.save();c.shadowColor='#0008';c.shadowBlur=65*w/r.width;c.shadowOffsetY=25*h/r.height;
- c.fillStyle=style.backgroundColor;c.beginPath();c.roundRect(x,y,box.width,box.height,radius);c.fill();c.restore();
+ c.fillStyle=panelColor;c.beginPath();c.roundRect(x,y,box.width,box.height,radius);c.fill();c.restore();
  c.restore()
 }
 function paintIcons(r,d){
