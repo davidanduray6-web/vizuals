@@ -416,6 +416,9 @@
   .export-stack.active .export-settings { visibility:hidden; opacity:0; pointer-events:none; }
   .export-settings { transition:transform .35s ease, opacity .35s ease; }
   .export-progress { position:absolute; z-index:2; left:0; top:50%; transform:translateY(-50%); text-align:center; animation:stack-in .55s cubic-bezier(.16,1,.3,1) both; }
+  #last-video,#ready-video{font-size:13px;text-align:center;color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}
+  #ready-video{background:var(--fg);color:var(--bg);text-decoration:none;border-radius:24px;padding:9px 18px;margin:-12px 0 6px}
+  #status[role=status]{overflow-wrap:anywhere}
   .export-progress h2 { margin:4px 0 10px; font:700 21px/1.2 Inter,system-ui,sans-serif; }
   .export-progress p { margin:0 0 22px; font-size:13px; opacity:.65; }
   .export-percent { margin:10px 0 16px; font:700 38px/1 Inter,system-ui,sans-serif; font-variant-numeric:tabular-nums; }
@@ -710,16 +713,19 @@ html[data-theme=dark] .panel{--card:#34373e}
   </section>
 
   <section class="tab" id="ex" hidden>
-    <div class="row"><span>Modo</span><select id="xmode"><option value="fast">Rápido (MediaRecorder)</option><option value="hq">Calidad (cuadro por cuadro)</option></select></div>
+    <div class="row"><span>Modo</span><select id="xmode"><option value="fast">Rápido (MediaRecorder)</option><option value="hq">Calidad (cuadro por cuadro)</option><option value="projection">Proyección</option></select></div>
+    <div class="hint" id="projection-info" hidden>Render de hasta 2× por eje con menos grano y ruido. Aumenta el tiempo de exportación y el peso del archivo. Para 1080p usa Máxima. Si activas el bucle, prueba 0.5 s de empalme.</div>
     <div class="row"><span>Formato</span><select id="fmt"><option value="h">Horizontal 16:9</option><option value="v">Vertical 9:16</option><option value="custom">Personalizado</option></select></div>
     <div id="custom-size" hidden><div class="row"><span>Ancho (px)</span><input id="custom-w" type="number" min="128" max="4096" step="2" value="1080"></div><div class="row"><span>Alto (px)</span><input id="custom-h" type="number" min="128" max="4096" step="2" value="1350"></div><div class="hint">Vista aproximada del encuadre; aplica la proporción para editarla.</div><canvas id="custom-preview" style="display:block;width:100%;max-height:200px;object-fit:contain;background:#101014;border-radius:8px;margin:8px 0"></canvas><button id="custom-apply" type="button" style="width:100%">Aplicar proporción al lienzo</button></div>
     <div class="row"><span>Resolución</span><select id="qres"><option value="720">720p</option><option value="1080" selected>1080p</option><option value="1440">2K QHD (2560 × 1440)</option></select></div>
     <div class="row"><span>FPS</span><select id="fps"><option value="24">24</option><option value="30" selected>30</option><option value="60">60</option></select><select id="qual" title="Calidad"><option value="0">Baja</option><option value="1">Media</option><option value="2" selected>Alta</option><option value="3">Máxima</option></select></div>
+    <div class="row" id="detail-row" hidden><span>Nitidez</span><select aria-label="Nitidez del video" id="video-detail"><option value="0">Original</option><option value="0.5">Suave</option><option value="0.92" selected>Definida</option></select></div>
     <div class="row"><span>Duración</span><input id="dur" type="number" min="1" max="60" value="10"><span style="min-width:0">s</span></div>
     <div class="row"><label style="display:flex;gap:6px;align-items:center;flex:1"><input type="checkbox" id="loopc" disabled> Bucle perfecto</label><input id="ovl" type="number" min="0.5" max="6" step="0.5" value="2" disabled><span style="min-width:0">s empalme</span></div>
     <div class="row"><button id="rec" class="rec">Grabar y descargar video</button></div>
     <div class="row"><button id="chk" disabled>Verificar bucle</button><button id="cancel" hidden>Cancelar</button></div>
-    <div class="hint" id="status">Rápido graba en tiempo real. Calidad va cuadro por cuadro.</div>
+    <a id="last-video" hidden download>Descargar último video</a>
+    <div class="hint" role="status" id="status">Rápido graba en tiempo real. Calidad va cuadro por cuadro.</div>
   </section>
 
   <section class="tab guide" id="gd" hidden></section></div>
@@ -761,7 +767,7 @@ html[data-theme=dark] .panel{--card:#34373e}
   </div>
   <div class="export-card export-success" id="export-success" hidden>
     <svg class="export-check" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="35"/><path d="M23 40l11 11 23-24"/></svg>
-    <h2>Exportación Lista</h2><button type="button" id="export-done">Cerrar</button>
+    <h2>Exportación Lista</h2><a id="ready-video" download hidden>Descargar video</a><button type="button" id="export-done">Cerrar</button>
   </div>
 </div>
 <div id="opening" aria-hidden="true"><div class="opening-strips"></div><div class="opening-word">VIZUALS</div></div>
@@ -788,7 +794,7 @@ html[data-theme=dark] .panel{--card:#34373e}
 <div id="statics"><div id="swrap"><canvas id="sc"></canvas><canvas id="sov"></canvas><div id="shs"></div></div></div>
 <div class="panel" id="spanel"><div class="tabs"><button id="stab1" class="on">Fondo</button><button id="stab4">Color</button><button id="stab2">Textos</button><button id="stab3" hidden>Exportar</button></div><div class="vzscroll" id="vzstatic"><section class="tab" id="sp"></section></div></div>
 <div class="dlg" id="dlg" hidden><div class="box"><h3 id="dt"></h3><div id="db"></div><div class="da" id="da"></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js"></script>
+
 <script src="displacement-utils.js"></script>
 <script src="glass-element.js"></script>
 <script>
@@ -2100,7 +2106,7 @@ for(const [name,colors] of Object.entries(SurfaceFX.palettes)){
   const option=new Option(name,String(PRESETS.length));
   PRESETS.push(colors); $('preset').add(option);
 }
-[['Navidad clásica',['#0b291b','#176b38','#df242f','#f4d168','#fff5db']],['Invierno',['#112341','#588bb8','#b9e6fa','#f4fbff','#dce9f2']],['Noche festiva',['#371224','#8b1736','#d84350','#efc26b','#fff3d1']]].forEach(([n,a])=>{PRESETS.push(a);const o=document.createElement('option');o.value=PRESETS.length-1;o.textContent=n;$('preset').appendChild(o)});
+[['Navidad clásica',['#0B291B','#176B38','#DF242F','#BFBFBF']],['Invierno',['#112341','#588bb8','#b9e6fa','#f4fbff','#dce9f2']],['Noche festiva',['#371224','#8b1736','#d84350','#efc26b','#fff3d1']]].forEach(([n,a])=>{PRESETS.push(a);const o=document.createElement('option');o.value=PRESETS.length-1;o.textContent=n;$('preset').appendChild(o)});
 const festivePalettes={"Pino y arándano":["#071f16","#164b32","#b42436","#ecbd6d","#fff3db"],"Noche de nieve":["#06162d","#1c4772","#78b8d4","#d7f3ff","#ffffff"],"Dorado festivo":["#1c1008","#6e4815","#c28a31","#f4d486","#fff5cf"],"Bastón de caramelo":["#65132a","#c72738","#f36b6f","#fff4ed","#70a98c"],"Bosque nevado":["#0b241e","#2c654b","#8aaf91","#dce8d4","#faf9ef"],"Noche de ciruela":["#1e102f","#58356a","#a45e87","#ddadbc","#ffe8cc"],"Jengibre y canela":["#341911","#8c4924","#c57940","#e5b981","#fff0d3"],"Árbol vintage":["#123b31","#487a55","#c74937","#e9bc5c","#f4e8cb"],"Aurora invernal":["#0b1640","#164e78","#54c8bf","#b9efdb","#f5fbff"],"Rosa navideña":["#401931","#ad4661","#ef93a5","#f7d7d9","#f7eccc"]}; Object.entries(festivePalettes).forEach(([name,a])=>{PRESETS.push(a);const o=document.createElement('option');o.value=PRESETS.length-1;o.textContent=name;$('preset').appendChild(o)});
 const NEWPAL = { 18:9, 20:8, 21:12, 25:5, 34:fieldPaletteStart, 35:fieldPaletteStart+1 };
 $('mode').addEventListener('change', () => {
@@ -2416,7 +2422,7 @@ function step(Q, dt, exact){            // avanza el estado un tiempo dt (en exp
   Q.cx += ((kx == null ? Q.tx : kx / 100) + Math.cos(Q.time * 0.7) * S.orbit - Q.cx) * kk;
   Q.cy += ((ky == null ? Q.ty : 1 - ky / 100) + Math.sin(Q.time * 0.7) * S.orbit - Q.cy) * kk;
 }
-function render(Q){                      // dibuja el fondo con el estado Q
+function render(Q,textureStrength=1){                      // dibuja el fondo con el estado Q
   const V = k => { const v = kfVal(k, Q.lt); return v == null ? S[k] : v; };   // valor animado por keyframes o del slider
   const mode=+$('mode').value;
   if(mode===34 || mode===35){
@@ -2426,7 +2432,7 @@ function render(Q){                      // dibuja el fondo con el estado Q
       wave:V('wave'),warp:S.warp*3,twist:V('twist'),shape:phase+Q.flow*.62+advance*.35,
       travel:phase+Q.flow*.7+advance*.32,drift:phase+Q.ct*.27,seed:0,
       yaw:V('angle'),pitch:V('tilt'),zoom:V('zoom'),camX:S.camX,camY:S.camY,camZ:S.camZ,camRoll:S.camRoll,extent:S.meshSize,meshQuality:S.meshQuality,reliefSize:S.reliefSize,horizonCurve:S.horizonCurve,relief:V('rel'),contrast:S.contrast,
-      soft:S.soft,glow:S.glow,layers:1+(S.lvl-2)*5/22,grain:S.grain,noise:S.noise,
+      soft:S.soft,glow:S.glow,layers:1+(S.lvl-2)*5/22,grain:S.grain*textureStrength,noise:S.noise*textureStrength,
       pulse:S.pulse*.15*Math.sin(Q.time*2),x:mode === 34 ? .5 : Q.cx,y:mode === 34 ? .5 : Q.cy,
       colors:colArr,stops:posArr,count:nCol,bg:surfaceBackground
     },{program:prog,buffer:buf,attrib:loc});
@@ -2453,7 +2459,7 @@ function render(Q){                      // dibuja el fondo con el estado Q
   gl.uniform1f(u.uLightSize,S.lightSize); gl.uniform1f(u.uLightPower,S.lightPower); gl.uniform1f(u.uLightBend,S.lightBend); gl.uniform1f(u.uLightPhase,S.lightPhase/100);
   gl.uniform1f(u.uThick, S.thick); gl.uniform1f(u.uBvar, S.bvar); gl.uniform1f(u.uHorizon, S.horizon);
   gl.uniform1f(u.uFloorCurve, S.fcurve); gl.uniform1f(u.uDepth, S.depthp); gl.uniform1f(u.uFog, S.fog);
-  { const bp = kfVal('bpos', Q.lt), bs = kfVal('bshift', Q.lt); gl.uniform1f(u.uBS, BK.style); gl.uniform1f(u.uBPos, bp == null ? 0.5 : bp / 100); gl.uniform1f(u.uBShift, bs == null ? (Q.ct * 0.1) % 1 : bs / 100); gl.uniform1f(u.uBSpread, S.bspread); gl.uniform1f(u.uBGrad, S.bgrad); gl.uniform1f(u.uBGap, S.bgap); gl.uniform1f(u.uGr, S.grain); gl.uniform1f(u.uNs, S.noise); gl.uniform1f(u.uLvl, S.lvl); gl.uniform1f(u.uDist, S.dist); gl.uniform1f(u.uRel, S.rel); gl.uniform1f(u.uSize, S.size); gl.uniform1f(u.uCE, CE.mode); gl.uniform1f(u.uCA, S.camt); gl.uniform1f(u.uCF, Q.flow * 0.25); elSet(gl, u, ELM[+$('mode').value] != null && elFor === +$('mode').value ? ELS : []); }
+  { const bp = kfVal('bpos', Q.lt), bs = kfVal('bshift', Q.lt); gl.uniform1f(u.uBS, BK.style); gl.uniform1f(u.uBPos, bp == null ? 0.5 : bp / 100); gl.uniform1f(u.uBShift, bs == null ? (Q.ct * 0.1) % 1 : bs / 100); gl.uniform1f(u.uBSpread, S.bspread); gl.uniform1f(u.uBGrad, S.bgrad); gl.uniform1f(u.uBGap, S.bgap); gl.uniform1f(u.uGr, S.grain*textureStrength); gl.uniform1f(u.uNs, S.noise*textureStrength); gl.uniform1f(u.uLvl, S.lvl); gl.uniform1f(u.uDist, S.dist); gl.uniform1f(u.uRel, S.rel); gl.uniform1f(u.uSize, S.size); gl.uniform1f(u.uCE, CE.mode); gl.uniform1f(u.uCA, S.camt); gl.uniform1f(u.uCF, Q.flow * 0.25); elSet(gl, u, ELM[+$('mode').value] != null && elFor === +$('mode').value ? ELS : []); }
   gl.uniform3fv(uColLoc, colArr); gl.uniform1fv(uPosLoc, posArr); gl.uniform1f(u.uN, nCol);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
@@ -2582,9 +2588,28 @@ function openImageExport(){
   $('export-stack').classList.remove('active'); $('export-progress').hidden=true; $('export-success').hidden=true;
   exportPhase='image'; $('export-close').focus();
 }
+function showExportSuccess(){
+  clearTimeout(exportFinishTimer);
+  $('export-success').hidden=false;
+  const download=$('ready-video');
+  if(!download.hidden && download.manualSave){
+    download.focus();
+    download.onclick=()=>{
+      download.onclick=null;
+      clearTimeout(exportFinishTimer);
+      exportFinishTimer=setTimeout(()=>{if(exportPhase==='complete')closeVideoExport()},3000);
+    };
+    return;
+  }
+  download.onclick=null;
+  $('export-done').focus();
+  exportFinishTimer=setTimeout(()=>{
+    if(exportPhase==='complete') closeVideoExport();
+  },3000);
+}
 function imageExportCompleted(){
   if(exportPhase!=='image') return;
-  exportPhase='complete'; $('export-stack').hidden=true; $('export-success').hidden=false; $('export-done').focus();
+  $('ready-video').hidden=true; exportPhase='complete'; $('export-stack').hidden=true; showExportSuccess();
 }
 $('export-image-slot').addEventListener('change',e=>{
   if(!e.target.id.startsWith('image-')) return;
@@ -2603,11 +2628,13 @@ function exportProgress(value){
 }
 function exportStarted(){
   if(exportPhase==='closed') openVideoExport();
+  $('export-progress').querySelector('p').textContent='Preparando tu video';
   exportPhase='progress'; $('export-progress').hidden=false; $('export-stack').classList.add('active'); exportProgress(0);
 }
 function exportStopped(){
   if(exportPhase!=='progress') return;
   exportPhase='settings'; $('export-progress').hidden=true; $('export-stack').classList.remove('active');
+  $('status').scrollIntoView({block:'nearest'});
 }
 function exportCompleted(){
   if(exportPhase!=='progress') return;
@@ -2615,7 +2642,7 @@ function exportCompleted(){
   exportPhase='complete';
   exportFinishTimer=setTimeout(()=>{
     $('export-stack').hidden=true; $('export-progress').hidden=true; $('export-stack').classList.remove('active');
-    $('export-success').hidden=false; $('export-done').focus();
+    showExportSuccess();
   },350);
 }
 $('export-close').onclick=closeVideoExport;
@@ -2638,9 +2665,54 @@ function refreshCustomPreview(){
 $('fmt').addEventListener('change',()=>{refreshCustomPreview();if($('fmt').value!=='custom'){window.vzCanvasRatio=$('fmt').value==='v'?9/16:16/9;document.documentElement.style.setProperty('--canvas-ratio',String(window.vzCanvasRatio));resize()}});
 $('custom-apply').onclick=()=>{const [w,h]=exportSize();window.vzCanvasRatio=w/h;document.documentElement.style.setProperty('--canvas-ratio',String(w/h));resize();closeVideoExport();};
 function setBusy(b, hq){ $('rec').disabled = b; $('chk').disabled = b || $('xmode').value === 'fast'; $('cancel').hidden = !b; if(b) exportStarted(); }   /* Cancelar solo se ve mientras hay una exportación activa */
+// El último video queda disponible tras el cierre automático y las exportaciones de imágenes.
+let lastVideoURL=null;
+function isFullHD60(w,h,fps){
+  return fps===60 && Math.min(w,h)===1080 && Math.max(w,h)===1920;
+}
+async function videoDestination(name){
+  if(typeof window.showSaveFilePicker!=='function'||window.self!==window.top||navigator.userActivation?.isActive===false)return null;
+  try{
+    return await window.showSaveFilePicker({suggestedName:name,types:[{description:'Video MP4',accept:{'video/mp4':['.mp4']}}]});
+  }catch(e){
+    if(e.name==='AbortError')throw e;
+    return null;
+  }
+}
+async function saveVideo(blob,name,handle){
+  if(!blob.size)throw Error('El codificador no produjo datos.');
+  const old=lastVideoURL;
+  lastVideoURL=URL.createObjectURL(blob);
+  for(const id of ['last-video','ready-video']){
+    const link=$(id);link.href=lastVideoURL;link.download=name;link.hidden=false;
+  }
+  $('last-video').textContent='Descargar último video · '+(blob.size/1048576).toFixed(1)+' MB';
+  if(old)setTimeout(()=>URL.revokeObjectURL(old),60000);
+  const full60=/^rayos-(1920x1080|1080x1920)-60fps[.-]/.test(name);
+  $('ready-video').manualSave=false;
+  $('ready-video').textContent='Descargar video';
+  if(handle){
+    let writer;
+    try{
+      writer=await handle.createWritable();
+      await writer.write(blob);await writer.close();
+      return 'Guardado en '+handle.name;
+    }catch(e){
+      try{await writer?.abort()}catch{}
+      if(!full60)throw Error('No se pudo escribir el archivo. Pulsa «Descargar último video». '+e.message);
+    }
+  }
+  if(full60){
+    $('ready-video').manualSave=true;
+    $('ready-video').textContent='Descargar video · 1080p 60 FPS';
+  }
+  try{$('last-video').click()}catch{}
+  return 'Video listo. Si la descarga no comenzó, pulsa «Descargar último video».';
+}
 let exportObjectURL=null;
 async function saveFile(blob, name){
   if(!blob || !blob.size)throw new Error('El archivo está vacío. Prueba otra resolución o modo de exportación.');
+  if(blob.type.startsWith('video/'))return saveVideo(blob,name,null);
   if(exportObjectURL)URL.revokeObjectURL(exportObjectURL);
   exportObjectURL=URL.createObjectURL(blob);
   let dl=null;try{dl=window.claude?await window.claude.use('downloads'):null}catch(e){}
@@ -2654,7 +2726,7 @@ function syncResolutionFPS(){
   fps.querySelector('option[value="60"]').disabled=resolution.value==='1440';
 }
 $('qres').addEventListener('change',syncResolutionFPS);$('fps').addEventListener('change',syncResolutionFPS);syncResolutionFPS();
-$('xmode').onchange = () => { const f = $('xmode').value === 'fast'; $('loopc').disabled = $('ovl').disabled = $('chk').disabled = f; };
+$('xmode').onchange = () => { const f = $('xmode').value === 'fast'; $('detail-row').hidden=f; $('projection-info').hidden=$('xmode').value!=='projection'; $('loopc').disabled = $('ovl').disabled = $('chk').disabled = f; };
 $('cancel').onclick = () => { cancelFlag = true; if (fastAbort) fastAbort(); };
 
 // --- Rápido: MediaRecorder en tiempo real ---
@@ -2674,7 +2746,7 @@ async function exportFast(){
     if (aborted) { say('Exportación cancelada.'); exportStopped(); return; }
     if(recorderError){say('Error de grabación: '+recorderError.message);exportStopped();return;}   // sin descargar nada
     const name = 'rayos-' + w + 'x' + h + '-' + fps + 'fps.' + (mime.startsWith('video/mp4') ? 'mp4' : 'webm');
-    try { await saveFile(new Blob(chunks, { type: mime.split(';')[0] }), name); playExportDone(); say('Listo: ' + name); exportCompleted(); } catch (e) { say('Error: '+e.message); exportStopped(); }
+    try { say(await saveFile(new Blob(chunks, { type: mime.split(';')[0] }), name)); exportCompleted(); try{playExportDone()}catch{} } catch (e) { say('Error: '+e.message); exportStopped(); }
   };
   rec.start();
   const t0 = performance.now();
@@ -2695,44 +2767,294 @@ function plan(fps){
   return { fps, N, M, loop, st: simulate(N + M, fps) };
 }
 function composeFrame(i, cx, W, H, P){
+  const strength=P.projection ? .20 : 1;
   if (P.loop && i < P.M) {               // empalme: el final (t + D) se disuelve hacia el inicio
-    render(P.st[i + P.N]); cx.drawImage(canvas, 0, 0, W, H);
-    render(P.st[i]); cx.globalAlpha = i / P.M; cx.drawImage(canvas, 0, 0, W, H); cx.globalAlpha = 1;
-  } else { render(P.st[i]); cx.drawImage(canvas, 0, 0, W, H); }
+    render(P.st[i + P.N],strength); cx.drawImage(canvas, 0, 0, W, H);
+    render(P.st[i],strength); cx.globalAlpha = i / P.M; cx.drawImage(canvas, 0, 0, W, H); cx.globalAlpha = 1;
+  } else { render(P.st[i],strength); cx.drawImage(canvas, 0, 0, W, H); }
   if(window.Xmas) window.Xmas.paint(cx,W,H,i/P.fps,false);
   drawLayersOn(cx, W, H, i / P.fps, P.loop ? P.N / P.fps : 0);
 }
-async function exportQuality(){
-  if (!window.VideoEncoder || !window.VideoFrame || !window.Mp4Muxer) { say('Este navegador no admite el modo Calidad. Usa Rápido.'); return; }
-  const [w, h] = exportSize(), fps = +$('fps').value, br = bitrate(w, h, fps);
-  let cfg = null;
-  for (const [codec, m] of [['avc1.64002A', 'avc'], ['avc1.4D002A', 'avc'], ['vp09.00.41.08', 'vp9']]) {
-    const c = { codec, width: w, height: h, bitrate: br, framerate: fps };
-    try { if ((await VideoEncoder.isConfigSupported(c)).supported) { cfg = { c, m }; break; } } catch (e) {}
+// El tamaño del MP4 se mantiene. Solo el fondo se calcula a mayor resolución.
+function projectionProfile(w,h,fps,quality,limit){
+ const factor=Math.min(2,4096/Math.max(w,h),Math.sqrt(8294400/(w*h)),limit[0]/w,limit[1]/h);
+ const scale=Math.max(1,factor);
+ const rate=Math.round([12,20,26,32][quality]*1e6*(w*h/2073600)*Math.pow(fps/30,.6));
+ return {size:[Math.round(w*scale),Math.round(h*scale)],rate:Math.min(50000000,rate)};
+}
+// Enfoque sobre la luminancia del fotograma final, solo durante la exportación.
+function createDetailPass(w,h,amount){
+ if(!amount)return null;
+ const out=document.createElement('canvas');out.width=w;out.height=h;
+ const g=out.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
+ if(!g||!g.createProgram)return null;
+ const dispose=()=>{try{g.getExtension('WEBGL_lose_context')?.loseContext()}catch{}};
+ try{
+  if(g.drawingBufferWidth!==w||g.drawingBufferHeight!==h||Math.max(w,h)>g.getParameter(g.MAX_TEXTURE_SIZE))throw Error('Tamaño no admitido');
+  const detailVS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const detailFS=`precision highp float;
+uniform sampler2D src;
+uniform vec2 stepUV;
+uniform float gain;
+float y(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
+void main(){
+ vec2 uv=gl_FragCoord.xy*stepUV;
+ vec3 c=texture2D(src,uv).rgb;
+ vec2 dx=vec2(stepUV.x*1.6,0.),dy=vec2(0.,stepUV.y*1.6);
+ float mid=y(c),a=y(texture2D(src,uv-dx).rgb),b=y(texture2D(src,uv+dx).rgb);
+ float d=y(texture2D(src,uv-dy).rgb),e=y(texture2D(src,uv+dy).rgb);
+ float lo=min(mid,min(min(a,b),min(d,e))),hi=max(mid,max(max(a,b),max(d,e)));
+ float contrast=hi-lo;
+ float detail=mid-.25*(a+b+d+e);
+ float band=smoothstep(.018,.085,contrast)*(1.-.80*smoothstep(.32,.82,contrast));
+ float delta=clamp(gain*band*detail,-.046,.046);
+ delta=clamp(delta,lo-mid-.004,hi-mid+.004);
+ delta=clamp(delta,-min(c.r,min(c.g,c.b)),1.-max(c.r,max(c.g,c.b)));
+ gl_FragColor=vec4(c+vec3(delta),1.);
+}`;
+  const pr=g.createProgram();
+  for(const [type,code] of [[g.VERTEX_SHADER,detailVS],[g.FRAGMENT_SHADER,detailFS]]){
+   const shader=g.createShader(type);g.shaderSource(shader,code);g.compileShader(shader);
+   g.attachShader(pr,shader);g.deleteShader(shader);
   }
-  if (!cfg) { say('Tu equipo no tiene codificador para ' + w + '×' + h + ' a ' + fps + ' fps. Prueba otra resolución o usa Rápido.'); return; }
+  g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))throw Error('Filtro no disponible');
+  g.useProgram(pr);g.viewport(0,0,w,h);
+  const attr=g.getAttribLocation(pr,'p');
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());
+  g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+  g.enableVertexAttribArray(attr);g.vertexAttribPointer(attr,2,g.FLOAT,false,0,0);
+  g.uniform2f(g.getUniformLocation(pr,'stepUV'),1/w,1/h);
+  g.uniform1f(g.getUniformLocation(pr,'gain'),amount);
+  g.bindTexture(g.TEXTURE_2D,g.createTexture());
+  for(const key of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,key,g.LINEAR);
+  for(const key of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,key,g.CLAMP_TO_EDGE);
+  g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);
+  g.texImage2D(g.TEXTURE_2D,0,g.RGBA,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);
+  if(g.getError()!==g.NO_ERROR)throw Error('Memoria insuficiente');
+  let first=true;
+  return {dispose,draw(source){
+   if(g.isContextLost())throw Error('Filtro interrumpido');
+   g.texSubImage2D(g.TEXTURE_2D,0,0,0,g.RGBA,g.UNSIGNED_BYTE,source);
+   g.drawArrays(g.TRIANGLES,0,3);
+   if(first&&g.getError()!==g.NO_ERROR)throw Error('No se pudo filtrar');
+   first=false;return out;
+  }};
+ }catch(e){dispose();return null}
+}
+// MP4 local de una pista de vídeo a frecuencia fija. Los datos comprimidos se conservan sin recodificar.
+function movieWriter(w,h,fps,codec){
+ const data=[],sizes=[],keys=[],offsets=[];
+ const batch=isFullHD60(w,h,fps);
+ const parts=[];let pendingBytes=0;
+ function pack(){
+   if(data.length){parts.push(new Blob(data));data.length=0;pendingBytes=0}
+ }
+ let config,bytes=0;
+ const text=s=>new TextEncoder().encode(s),zero=n=>new Uint8Array(n);
+ const u16=n=>Uint8Array.of(n>>>8,n),u32=n=>Uint8Array.of(n>>>24,n>>>16,n>>>8,n);
+ const join=(...list)=>{const r=zero(list.reduce((n,a)=>n+a.length,0));let p=0;for(const a of list){r.set(a,p);p+=a.length}return r};
+ const box=(type,...a)=>{const b=join(...a);return join(u32(8+b.length),text(type),b)};
+ const full=(t,flags,...a)=>box(t,u32(flags),...a);
+ const table=rows=>join(u32(rows.length),...rows);
+ const matrix=join(u32(65536),zero(12),u32(65536),zero(12),u32(1073741824));
+ function addVideoChunk(chunk,meta){
+   const desc=meta?.decoderConfig?.description;
+   if(desc&&!config)config=ArrayBuffer.isView(desc)?new Uint8Array(desc.buffer,desc.byteOffset,desc.byteLength).slice():new Uint8Array(desc).slice();
+   const a=zero(chunk.byteLength);chunk.copyTo(a);
+   if(chunk.type==='key')keys.push(u32(sizes.length+1));
+   offsets.push(Math.round(chunk.timestamp*fps/1e6)-sizes.length);
+   sizes.push(u32(a.length));bytes+=a.length;data.push(a);
+   if(batch && (pendingBytes+=a.length)>=4194304)pack();
+ }
+ function finish(){
+   const n=sizes.length,avc=codec.startsWith('avc1');
+   if(!n||!bytes||!keys.length)throw Error('No hay cuadros de video válidos.');
+   if(avc&&(!config||config[0]!==1))throw Error('El codificador no entregó la configuración H.264.');
+   const type=avc?'avc1':'vp09';
+   const ftyp=box('ftyp',text('isom'),u32(512),text('isomiso2'+type+'mp41'));
+   const timing=join(zero(8),u32(fps),u32(n));
+   const mvhd=full('mvhd',0,timing,u32(65536),u16(256),zero(10),matrix,zero(24),u32(2));
+   const tkhd=full('tkhd',7,zero(8),u32(1),zero(4),u32(n),zero(16),matrix,u32(w*65536),u32(h*65536));
+   const mdhd=full('mdhd',0,timing,u16(0x55c4),zero(2));
+   const hdlr=full('hdlr',0,zero(4),text('vide'),zero(12),text('VIZUALS'),zero(1));
+   const dinf=box('dinf',full('dref',0,u32(1),full('url ',1)));
+   const desc=avc?box('avcC',config):full('vpcC',1<<24,Uint8Array.of(0,Number(codec.split('.')[2]),0x82,1,13,1,0,0));
+   const entry=box(type,zero(6),u16(1),zero(16),u16(w),u16(h),u32(72*65536),u32(72*65536),zero(4),u16(1),zero(32),u16(24),u16(65535),desc);
+   const stsd=full('stsd',0,u32(1),entry);
+   const stts=full('stts',0,u32(1),u32(n),u32(1));
+   const ctts=offsets.some(x=>x!==0)?full('ctts',1<<24,table(offsets.map(x=>join(u32(1),u32(x))))):zero(0);
+   const stss=full('stss',0,table(keys));
+   const stsc=full('stsc',0,u32(1),u32(1),u32(n),u32(1));
+   const stsz=full('stsz',0,zero(4),table(sizes));
+   function movie(start){
+     const stbl=box('stbl',stsd,stts,ctts,stss,stsc,stsz,full('stco',0,u32(1),u32(start)));
+     const minf=box('minf',full('vmhd',1,zero(8)),dinf,stbl);
+     return box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,minf)));
+   }
+   const moov=movie(ftyp.length+movie(0).length+8);
+   if(bytes+8>0xffffffff)throw Error('El archivo supera el tamaño admitido.');
+   if(batch)pack();
+   const blob=new Blob([ftyp,moov,u32(bytes+8),text('mdat'),...(batch?parts:data)],{type:'video/mp4'});
+   data.length=0;parts.length=0;return blob;
+ }
+ return {addVideoChunk,finish};
+}
+
+// Captura en tiempo real solo si el navegador carece de un codificador compatible.
+async function captureAlternative(w,h,fps,br,profile,name,handle=null){
+ const mime=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>window.MediaRecorder?.isTypeSupported?.(t));
+ const cc=document.createElement('canvas');cc.width=w;cc.height=h;
+ if(!mime||!cc.captureStream){say('Este entorno no ofrece codificación ni grabación de video. Abre el HTML descargado en un navegador completo.');return}
+ const mp4=mime.startsWith('video/mp4');
+ if(!mp4)name=name.replace(/\.mp4$/,'.webm');
+ exporting=true;cancelFlag=false;setBusy(true,true);
+ const chunks=[];let rec,stream,detail;
+ try{
+   forced=profile?profile.size:[w,h];resize();
+   if(gl.drawingBufferWidth!==forced[0]||gl.drawingBufferHeight!==forced[1]){forced=[w,h];resize()}
+   const P=plan(fps);P.projection=!!profile;LOOPD=P.loop?P.N/fps:0;
+   const cx=cc.getContext('2d');cx.imageSmoothingQuality='high';
+   const dest=document.createElement('canvas');dest.width=w;dest.height=h;
+   const ctx=dest.getContext('2d');
+   try{detail=createDetailPass(w,h,+$('video-detail').value)}catch{}
+   stream=dest.captureStream(fps);
+   rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:br});
+   let problem=null;
+   const done=new Promise(resolve=>{
+     rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+     rec.onerror=e=>{problem=e.error||Error('Falló la captura');resolve()};
+     rec.onstop=resolve;
+   });
+   $('export-progress').querySelector('p').textContent='Captura en tiempo real · '+(mp4?'MP4':'WebM');
+   function frameAt(i){
+     composeFrame(i,cx,w,h,P);
+     let source=cc;
+     if(detail){try{source=detail.draw(cc)}catch{detail.dispose();detail=null}}
+     ctx.drawImage(source,0,0);
+   }
+   frameAt(0);rec.start();const start=performance.now();
+   for(let i=1;i<=P.N&&!cancelFlag&&!problem;i++){
+     await new Promise(r=>setTimeout(r,Math.max(0,start+i*1000/fps-performance.now())));
+     if(cancelFlag||problem)break;
+     i=Math.max(i,Math.floor((performance.now()-start)*fps/1000));
+     if(i<P.N)frameAt(i);
+     exportProgress(i/P.N*100);
+   }
+   if(rec.state!=='inactive')rec.stop();
+   await done;
+   if(problem)throw problem;
+   if(cancelFlag){say('Exportación cancelada.');exportStopped();return}
+   say(await saveVideo(new Blob(chunks,{type:mime.split(';')[0]}),name,mp4?handle:null));
+   exportCompleted();try{playExportDone()}catch{}
+ }finally{
+   if(rec&&rec.state!=='inactive')rec.stop();
+   stream?.getTracks().forEach(t=>t.stop());detail?.dispose();
+   LOOPD=0;forced=null;resize();exporting=false;setBusy(false);
+ }
+}
+async function exportQuality(){
+  const [w, h] = exportSize(), fps = +$('fps').value;
+  const projection=$('xmode').value==='projection';
+  const profile=projection?projectionProfile(w,h,fps,+$('qual').value,gl.getParameter(gl.MAX_VIEWPORT_DIMS)):null;
+  const br=projection?profile.rate:bitrate(w,h,fps);
+  const name = 'rayos-' + w + 'x' + h + '-' + fps + 'fps' + ($('loopc').checked ? '-loop' : '') + (projection ? '-proyeccion' : '') + '.mp4';
+  if(!window.VideoEncoder||!window.VideoFrame)return captureAlternative(w,h,fps,br,profile,name);
+  const full60=isFullHD60(w,h,fps);
+  let handle=null;
+  if(full60){
+    try{handle=await videoDestination(name)}
+    catch(e){if(e.name==='AbortError'){say('Guardado cancelado.');return}throw e}
+  }
+  const blocks=Math.ceil(w/16)*Math.ceil(h/16);
+  const level=blocks>8704||blocks*fps>522240?'34':'2A';
+  const codecs=[['avc1.6400'+level,'avc'],['avc1.4D00'+level,'avc'],
+    [level==='34'?'vp09.00.51.08':'vp09.00.41.08','vp9']];
+  let cfg=null;
+  for(const [codec,m] of codecs){
+    const c={codec,width:w,height:h,bitrate:br,framerate:fps,latencyMode:'quality'};
+    if(m==='avc')c.avc={format:'avc'};
+    try{if((await VideoEncoder.isConfigSupported(c)).supported){cfg={c,m};break}}catch{}
+  }
+  if(!cfg)return captureAlternative(w,h,fps,br,profile,name,handle);
+  // Elegir la ruta durante el gesto del usuario, antes de perder la activación.
+  if(!full60)try{handle=await videoDestination(name)}
+  catch(e){if(e.name==='AbortError'){say('Guardado cancelado.');return}throw e}
   exporting = true; cancelFlag = false; setBusy(true, true);
-  forced = [w, h]; resize();
-  const P = plan(fps); LOOPD = P.loop ? P.N / fps : 0;
+  forced = projection ? profile.size : [w,h]; resize();
+  if(projection && (gl.drawingBufferWidth!==forced[0] || gl.drawingBufferHeight!==forced[1])){
+    forced=[w,h];resize();
+    if(gl.drawingBufferWidth!==w || gl.drawingBufferHeight!==h)throw Error('El equipo no admite este tamaño de exportación.');
+  }
+  const P = plan(fps); P.projection=projection; LOOPD = P.loop ? P.N / fps : 0;
   const cc = document.createElement('canvas'); cc.width = w; cc.height = h; const cx = cc.getContext('2d');
-  const muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: cfg.m, width: w, height: h, frameRate: fps }, fastStart: 'in-memory' });
-  let err = null;
-  const enc = new VideoEncoder({ output: (ch, meta) => muxer.addVideoChunk(ch, meta), error: e => { err = e; } });
-  enc.configure(cfg.c);
-  const name = 'rayos-' + w + 'x' + h + '-' + fps + 'fps' + (P.loop ? '-loop' : '') + '.mp4';
+  if(projection){cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high'}
+  const amount=+$('video-detail').value;
+  let file,filtered=false;
+  async function encodePass(config){
+  const muxer=movieWriter(w,h,fps,config.codec);
+  let err=null,encoded=0;
+  const enc=new VideoEncoder({output:(ch,meta)=>{
+    if(err)return;
+    try{muxer.addVideoChunk(ch,meta);encoded++}catch(e){err=e}
+  },error:e=>{err=e}});
+
+  let detail=null;
   try {
+    enc.configure(config);
+    if(amount){
+      try{detail=createDetailPass(w,h,amount)}catch{}
+    }
     for (let i = 0; i < P.N && !cancelFlag && !err; i++) {
       composeFrame(i, cx, w, h, P);
-      const vf = new VideoFrame(cc, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
-      enc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
-      while (enc.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 4));
-      if (i % 3 === 0) { exportProgress((i + 1) / P.N * 100); say('Calidad: cuadro ' + (i + 1) + ' / ' + P.N + ' (' + Math.round((i + 1) / P.N * 100) + '%)'); await new Promise(r => setTimeout(r)); }
+      const timing={timestamp:Math.round(i*1e6/fps),duration:full60?Math.round((i+1)*1e6/fps)-Math.round(i*1e6/fps):Math.round(1e6/fps)};
+      let vf;
+      if(detail){
+        try{vf=new VideoFrame(detail.draw(cc),timing)}
+        catch{detail.dispose();detail=null}
+      }
+      if(!vf)vf=new VideoFrame(cc,timing);
+      try{enc.encode(vf,{keyFrame:i%(fps*2)===0})}finally{vf.close()}
+      const waitStart=performance.now();
+      while(enc.encodeQueueSize>(full60?4:8)&&!err&&!cancelFlag){
+        if(performance.now()-waitStart>30000)throw Error('El codificador no responde. Prueba el modo Rápido.');
+        await new Promise(r=>setTimeout(r,4));
+      }
+      if (i % 3 === 0) { exportProgress((i + 1) / P.N * 100); say((projection?'Proyección: cuadro ':'Calidad: cuadro ') + (i + 1) + ' / ' + P.N + ' (' + Math.round((i + 1) / P.N * 100) + '%)'); await new Promise(r => setTimeout(r)); }
     }
-    if (cancelFlag) { say('Exportación cancelada.'); exportStopped(); }
-    else if (err) { say('Error del codificador: ' + err.message); exportStopped(); }
-    else { await enc.flush(); muxer.finalize(); await saveFile(new Blob([muxer.target.buffer], { type: 'video/mp4' }), name); playExportDone(); say('Listo: ' + name); exportCompleted(); }
-  } catch (e) { say('Error: ' + e.message); exportStopped(); }
-  try { enc.close(); } catch (e) {}
+    if(err)throw err;
+    if(!cancelFlag){
+      $('export-progress').querySelector('p').textContent='Finalizando el MP4…';
+      exportProgress(99);
+      let timer;
+      try{await Promise.race([enc.flush(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('El codificador tardó demasiado en finalizar.')),60000)})])}
+      finally{clearTimeout(timer)}
+      if(err)throw err;
+    }
+    if(cancelFlag)return null;
+    if(encoded!==P.N)throw Error('Video incompleto. Se recibieron '+encoded+' de '+P.N+' cuadros.');
+    filtered=!!detail;
+    return muxer.finish();
+  }finally{detail?.dispose();try{enc.close()}catch{}}
+  }
+  try{
+    try{file=await encodePass(cfg.c)}
+    catch(first){
+      if(!full60||cancelFlag)throw first;
+      const software={...cfg.c,hardwareAcceleration:'prefer-software'};
+      if(!(await VideoEncoder.isConfigSupported(software)).supported)throw first;
+      $('export-progress').querySelector('p').textContent='Reintentando 1080p a 60 FPS por software…';
+      file=await encodePass(software);
+    }
+    if(cancelFlag){say('Exportación cancelada.');exportStopped()}
+    else{
+      $('export-progress').querySelector('p').textContent='Guardando video…';
+      $('export-cancel').disabled=true;
+      const result=await saveVideo(file,name,handle);
+      say(result+(amount&&!filtered?' Se usó la nitidez original por compatibilidad.':''));
+      exportCompleted();try{playExportDone()}catch{}
+    }
+  }catch(e){say(cancelFlag?'Exportación cancelada.':'Error: '+e.message);exportStopped()}
+  finally{$('export-cancel').disabled=false}
   LOOPD = 0; forced = null; resize(); exporting = false; setBusy(false);
 }
 
@@ -2741,7 +3063,7 @@ $('chk').onclick = () => {
   if (exporting) return;
   const fps = +$('fps').value, [w, h] = exportSize(), sw = 192, sh = Math.round(sw * h / w);
   exporting = true; forced = [sw, sh]; resize();
-  const P = plan(fps); LOOPD = P.loop ? P.N / fps : 0;
+  const P = plan(fps); P.projection=$('xmode').value==='projection'; LOOPD = P.loop ? P.N / fps : 0;
   const cc = document.createElement('canvas'); cc.width = sw; cc.height = sh; const cx = cc.getContext('2d', { willReadFrequently: true });
   const grab = i => { composeFrame(i, cx, sw, sh, P); return cx.getImageData(0, 0, sw, sh).data; };
   const diff = (a, b) => { let t = 0; for (let k = 0; k < a.length; k += 4) t += Math.abs(a[k] - b[k]) + Math.abs(a[k + 1] - b[k + 1]) + Math.abs(a[k + 2] - b[k + 2]); return t / (a.length / 4 * 3); };
@@ -2772,10 +3094,13 @@ function playExportDone(){
 $('rec').addEventListener('click', () => { unlock(); doneLoad(); });   // se prepara al iniciar la exportación, para que suene al instante al terminar
 $('rec').onclick = () => {
   if(forced || exporting || exportPhase==='progress') return;
-  ($('xmode').value === 'hq' ? exportQuality() : exportFast()).catch(e=>{
+  const recButton=$('rec');
+  if(recButton.disabled)return;
+  recButton.disabled=true;
+  ($('xmode').value === 'fast' ? exportFast() : exportQuality()).catch(e=>{
     rctx=null;forced=null;resize();exporting=false;fastAbort=null;setBusy(false);
-    say('Error: '+e.message);exportStopped();
-  });
+    LOOPD=0;say('Error: '+e.message);exportStopped();
+  }).finally(()=>{if(!forced&&!exporting)recButton.disabled=false});
 };
 // ---------- panel acoplado a la derecha (ancho ajustable) ----------
 let pw = 340;
@@ -3570,7 +3895,7 @@ const staticQuad=G.createBuffer(); G.bindBuffer(G.ARRAY_BUFFER, staticQuad); G.b
 const al = G.getAttribLocation(pr, 'p'); G.enableVertexAttribArray(al); G.vertexAttribPointer(al, 2, G.FLOAT, false, 0, 0);
 const U = {}; ['uRes','uStyle','uDir','uFreq','uIrr','uWarp','uCurve','uSoft','uCon','uGrain','uAng','uZoom','uSeed','uN','uBg','uC','uP','uGlow','uHor','uDep','uFog','uNoise','uEA','uEB','uEC','uEP','uEn','uCE','uCA','uCF','uLvl','uDist','uRel','uSize','uPT','uLightMode','uLightX','uLightY','uLightSize','uLightPower','uLightBend','uLightPhase'].forEach(n => U[n] = G.getUniformLocation(pr, n));
 
-const PAL = { ...festivePalettes, 'Navidad clásica':['#0b291b','#176b38','#df242f','#f4d168','#fff5db'], 'Invierno':['#112341','#588bb8','#b9e6fa','#f4fbff','#dce9f2'], 'Noche festiva':['#371224','#8b1736','#d84350','#efc26b','#fff3d1'],
+const PAL = { ...festivePalettes, 'Navidad clásica':['#0B291B','#176B38','#DF242F','#BFBFBF'], 'Invierno':['#112341','#588bb8','#b9e6fa','#f4fbff','#dce9f2'], 'Noche festiva':['#371224','#8b1736','#d84350','#efc26b','#fff3d1'],
   ...SurfaceFX.palettes,
   'Aurora': ['#0f766e','#22d3ee','#a7f3d0','#1e1b4b','#7c3aed'], 'Fuego': ['#1a0500','#b3120f','#ff5a3c','#ffb86b','#ffe3d6'],
   'Neón sobre negro': ['#05010f','#ff2d95','#4cc9f0','#7c3aed','#00f5a0'], 'Pastel': ['#ffd6e0','#c8b6ff','#b8e0ff','#fff1e6','#ffc8a2'],
