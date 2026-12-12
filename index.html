@@ -638,6 +638,75 @@ html[data-theme=dark] .panel{--card:#34373e}
 .panel .colors .prow.on{outline:0}
 .panel .colors .prow.on .vzcard{box-shadow:var(--shade),inset 0 0 0 1px color-mix(in srgb,var(--fg) 18%,transparent)}
 
+</style><style>
+#nav-projects>svg,#nav-projects>span{pointer-events:none}
+#nav-projects>svg{display:none}
+body:not(.in-tool):not(.in-static) #nav-projects{display:inline-grid;place-items:center;min-width:32px;min-height:36px}
+body:not(.in-tool):not(.in-static) #nav-projects>span{display:none}
+body:not(.in-tool):not(.in-static) #nav-projects>svg{display:block}
+#nav-projects{cursor:pointer;position:relative;white-space:nowrap}
+#nav-projects[data-state]::after{content:'';position:absolute;width:6px;height:6px;border-radius:50%;background:#24b875;right:9px;top:calc(50% - 3px)}
+#nav-projects[data-state=busy]::after{background:#d6a135}
+#nav-projects[data-state=error]::after{background:#e44}
+body.in-gallery #nav-projects::after{display:none}
+#vp-status{position:fixed;top:calc(var(--hh) + 8px);left:50%;transform:translateX(-50%);z-index:42;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:25px;pointer-events:none;font:500 12px system-ui;box-shadow:0 5px 20px #0002}
+#vz-library{background:var(--bg);color:var(--fg);border:none;padding:0;margin:auto;width:min(1200px,94vw);max-width:96vw;max-height:90dvh;border-radius:27px;box-shadow:0 26px 110px #0005;overscroll-behavior:contain;font:400 14px/1.45 Inter,system-ui,sans-serif;scrollbar-width:thin}
+#vz-library::backdrop{background:#090a125e;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#vz-library *{box-sizing:border-box}
+.vp-wrap{padding:clamp(20px,3vw,44px)}
+#vz-library header,.vp-actions,.vp-meta{display:flex;align-items:center;gap:10px}
+#vz-library header{position:relative;flex-wrap:wrap;gap:20px;padding-right:48px;margin-bottom:26px}
+#vz-library h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.055em;line-height:1.1;margin:0 0 7px}
+#vp-note,#vz-library footer,.vp-sub{color:var(--fg);opacity:.65;margin:0;font-size:13px}
+#vz-library footer{border-top:1px solid var(--line);padding-top:18px;margin-top:32px;font-size:12px}
+#vz-library button{background:var(--field);color:var(--fg);border:0;border-radius:99px;box-shadow:none;cursor:pointer;font:550 13px system-ui;padding:11px 16px;display:inline-flex;gap:8px;justify-content:center;align-items:center;transition:opacity .18s}
+#vz-library button:hover{opacity:.75}
+#vz-library button:disabled{opacity:.45}
+#vz-library #vp-import{background:var(--fg);color:var(--bg)}
+.vp-actions{margin-left:auto;flex-wrap:wrap}
+#vz-library #vp-close{position:absolute;right:0;top:0;width:36px;height:36px;font:400 23px system-ui}
+#vp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(232px,100%),1fr));gap:28px 22px}
+.vp-card{min-width:0;position:relative}
+#vz-library .vp-cover{width:100%;aspect-ratio:1;position:relative;overflow:hidden;border-radius:19px;padding:0;display:grid;place-items:center;background:var(--field);box-shadow:0 6px 18px #0001}
+.vp-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.vp-cover span{position:absolute;left:12px;top:12px;font-size:11px;line-height:1;color:white;background:#16181c9c;backdrop-filter:blur(12px);border-radius:30px;padding:7px 11px}
+.vp-meta{margin-top:12px;justify-content:space-between;padding:0 2px}
+#vz-library .vp-name{background:none;padding:0;display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;text-align:left;font-size:15px;letter-spacing:-.02em;max-width:100%}
+.vp-meta>div{min-width:0}
+.vp-sub{font-size:12px;margin-top:3px}
+#vz-library .vp-more{padding:0;height:33px;width:33px;flex:none;letter-spacing:1px}
+#vp-menu{position:fixed;inset:auto;margin:0;padding:6px;background:var(--dockbg);color:var(--fg);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 40px #0003;width:205px;z-index:5}
+#vz-library #vp-menu button{width:100%;justify-content:start;background:none;border-radius:10px;padding:10px 12px}
+#vz-library #vp-menu button:hover{background:var(--field);opacity:1}
+#vz-library .vp-danger{color:#ef4747}
+.vp-empty{grid-column:1/-1;background:var(--field);border-radius:20px;text-align:center;padding:66px 20px}
+.vp-empty strong{display:block;font-size:20px;letter-spacing:-.04em;margin-bottom:8px}
+#vp-msg{background:var(--field);padding:14px;border-radius:14px;overflow-wrap:anywhere}
+@media(max-width:820px){
+ #site #nav-projects[data-state]::after{right:1px;width:4px;height:4px}
+ .vp-actions{margin:0}
+ #site nav,#site .hr{gap:12px}
+ #site nav a,#site .hr .brand,body.in-gallery #site nav a{font-size:13px}
+ body:is(.in-tool,.in-static) #site nav a{padding:0 9px}
+}
+@media(max-width:590px){
+ #site#site{padding:0 9px;gap:5px}#site#site nav,#site#site .hr{gap:5px}
+ #site#site nav a,#site#site .hr .brand{font-size:clamp(10px,2.7vw,13px);letter-spacing:0;padding:0 3px}
+ #site#site #head-export{font-size:10px;padding:8px;margin-left:0}
+ #site#site #theme{margin-left:0!important;transform:scale(.85)}
+ #vz-library header{padding-right:0}
+ #vp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ .vp-wrap{padding:16px}#vz-library .vp-actions button{font-size:12px;padding:10px}
+ #vz-library .vp-name{font-size:13px}.vp-sub{font-size:10px}
+ .vp-cover span{top:7px;left:7px;padding:6px 8px}
+ #vz-library .vp-more{width:26px;height:26px}
+}
+#vz-library .vp-prompt{width:min(350px,90vw);padding:24px;background:var(--dockbg);border:1px solid var(--line);border-radius:22px;color:var(--fg);box-shadow:0 14px 50px #0004}
+.vp-prompt::backdrop{background:#0005}
+.vp-prompt h2{font-size:19px;margin:0 0 16px}
+.vp-prompt input{display:block;box-sizing:border-box;width:100%;background:var(--field);color:inherit;padding:12px;border:0;border-radius:9px;margin-bottom:18px;font:inherit}
+#vz-library .vp-prompt button:last-child{margin-left:8px;background:var(--fg);color:var(--bg)}
+
 </style></head>
 <body class="in-gallery">
 <canvas id="c"></canvas>
@@ -733,9 +802,24 @@ html[data-theme=dark] .panel{--card:#34373e}
 
 <div id="pblur" aria-hidden="true"></div>
 <header id="site">
-  <nav><a href="#herramienta" id="nav-t">Studio</a><a href="#statics" id="nav-s">Statics</a><button id="head-export" type="button">Exportar</button></nav>
+  <nav><a href="#herramienta" id="nav-t">Studio</a><a href="#statics" id="nav-s">Statics</a><a id="nav-projects" href="#recientes" aria-haspopup="dialog" aria-controls="vz-library" aria-label="Recientes" title="Recientes"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.4 7.2M3 5.8V11h5.2M12 7.5V12l3.3 2"/></svg><span>Recientes</span></a><button id="head-export" type="button">Exportar</button></nav>
   <div class="hr"><button class="gbtn" id="theme" role="switch" aria-checked="false" aria-label="Modo oscuro" title="Claro / oscuro"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.6A8.6 8.6 0 1 1 10.4 3.5a6.8 6.8 0 0 0 10.1 10.1z"/></svg></button><a class="brand" id="nav-g" href="#fondos" aria-label="VIZUALS, ir a Walls">VIZUALS</a></div>
 </header>
+<div id="vp-status" hidden role="status"></div>
+<dialog id="vz-library" aria-labelledby="vz-title">
+ <div class="vp-wrap">
+  <header><div><h1 id="vz-title">Recientes</h1><p id="vp-note">Proyectos guardados en este navegador</p></div>
+   <div class="vp-actions">
+    <button id="vp-save" hidden>Guardar proyecto</button>
+    <button id="vp-import"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 19V5h7l2 3h9v11zM3 19l3-8h16l-3 8z"/></svg>Abrir .vizuals</button>
+    <input type="file" accept=".vizuals" id="vp-file" hidden>
+   </div><button id="vp-close" aria-label="Cerrar recientes">×</button>
+  </header>
+  <p role="status" id="vp-msg" hidden></p>
+  <div id="vp-grid"></div>
+  <footer>Las copias locales se pierden si borras los datos del sitio. Descarga un archivo .vizuals para conservar tu proyecto o llevarlo a otro equipo.</footer>
+ </div>
+</dialog>
 <div id="file-modal" class="export-modal" hidden role="dialog" aria-modal="true" aria-labelledby="file-modal-title">
   <div class="export-card file-card">
     <div class="export-card-head"><h2 id="file-modal-title">Agregar archivo o fuente</h2><button id="file-close" type="button" aria-label="Cerrar">×</button></div>
@@ -2342,9 +2426,9 @@ function fontGoogle(L){
   b.onclick = async () => {
     const name = i.value.trim(); if (!name) return; m.textContent = 'Buscando…';
     try {
-      try { await load(name, true); } catch (e) { await load(name, false); }
+      let weights=true;try { await load(name, true); } catch (e) { weights=false;await load(name, false); }
       await document.fonts.load('700 20px "' + name + '"'); await document.fonts.load('400 20px "' + name + '"');
-      addFontName(name, L);
+      addFontName(name, L);window.vzProjects?.google(name,weights);
     } catch (e) { m.textContent = 'No encontré esa fuente en Google Fonts.'; }
   };
   w.append(i, b, m); return w;
@@ -3268,6 +3352,7 @@ const MIX = []; { let si = 0; GAL.forEach((w, i) => { MIX.push(w); if (i % 2 ===
 // --- carga un fondo en el editor existente (usa sus propios controles) ---
 let dirty = false;
 function loadPreset(P){
+  window.vzProjects?.reset('tool');
   const d = Object.assign({}, S0, P.S || {});
   Object.keys(S0).forEach(k => setS(k, d[k]));
   $('mode').value = P.mode; $('dir').value = P.dir || 'cw'; $('fdir').value = P.fdir || 'out'; $('rhythm').value = P.rhythm || 0;
@@ -3301,11 +3386,12 @@ function showView(v){
   if (swapping) { pending = v; return; }
   if (viewInit && curV === v) return;
   const apply = () => {
+    window.vzProjects?.flush();
     if (curV === 'static' && v !== 'static') sLeave(); if (v === 'static' && curV !== 'static') { b.classList.add('in-static'); sEnter(); }
     b.classList.toggle('in-gallery', v === 'gallery'); b.classList.toggle('in-tool', v === 'tool'); b.classList.toggle('in-static', v === 'static');
     $('nav-g').classList.toggle('on', v === 'gallery'); $('nav-t').classList.toggle('on', v === 'tool'); $('nav-s').classList.toggle('on', v === 'static');
     if(v==='gallery') $('site').querySelector('.hr').insertBefore($('theme'),$('nav-g')); else $('head-export').after($('theme'));
-    curV = v; updTg();
+    curV = v; updTg();window.vzProjects?.enter(v);
     if (v === 'gallery') { $('gallery').scrollTop = gScroll; layoutField(); riseIntro(); requestAnimationFrame(()=>$('gallery').dispatchEvent(new Event('scroll'))); } else if (v === 'tool') applyDock(); else if (window.sFit) sFit();
     try { const h = v === 'gallery' ? '#fondos' : v === 'tool' ? '#herramienta' : '#statics'; if (location.hash !== h) location.hash = h; } catch (e) {}
   };
@@ -4219,8 +4305,32 @@ function applyP(P){
 function withP(P, fn){ const bak = JSON.parse(JSON.stringify(st)); applyP(P); try { fn(); } finally { Object.assign(st, bak); } }
 window.sThumb = (ctx, P, w, h) => { withP(P, () => { render(w, h); ctx.drawImage(cv, 0, 0, w, h); }); draw(); };
 window.sDL = (P, fmt, res) => { withP(P, () => { const d = dims(res); render(d[0], d[1]); cv.toBlob(bl => { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'vizuals-static.' + fmt; a.click(); playExportDone(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, fmt === 'jpg' ? 'image/jpeg' : 'image/png', .95); }); draw(); };
-window.sOpen = P => { applyP(P); ui(); sDirty = false; stL = []; stC = null; };
+window.sOpen = P => { window.vzProjects?.reset('static');applyP(P); ui(); sDirty = false; stL = []; stC = null; };
 window.sIsDirty = () => sDirty;
+window.vzStaticProjects={
+ snapshot(){return {st,custom:window.vzStaticCustom}},
+ thumbnail(c,w,h){
+   if(q){cancelAnimationFrame(q);q=0;const size=dims(1500),scale=Math.min(1,1500/Math.max(...size));render(...size.map(x=>Math.max(1,Math.round(x*scale))));paintOv()}
+   if(!cv.width||!cv.height)return;
+   c.drawImage(withText(cv.width,cv.height),0,0,w,h)
+ },
+ validate(data,check){
+   const o=data.st,hex=v=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v);
+   check(o&&Number.isInteger(o.style)&&o.style>=0&&o.style<STY.length&&['h','v','p','s','custom'].includes(o.asp));
+   check(hex(o.bg)&&o.pts.length>=2&&o.pts.length<=8&&o.pts.every(t=>hex(t.c)&&Number.isFinite(t.x)&&Number.isFinite(t.y)));
+   check([data.custom.w,data.custom.h].every(n=>Number.isFinite(n)&&n>=1&&n<=4096));
+   for(const [k,v] of Object.entries(o.p)){
+     if(k.startsWith('capture'))continue;
+     check(Number.isFinite(v)||v===null)
+   }
+   check(!o.els||Array.isArray(o.els)&&o.els.length<=6)
+ },
+ restore(data){
+  for(const k of Object.keys(st))delete st[k];
+  Object.assign(st,data.st);window.vzStaticCustom={...data.custom};
+  sTab=1;sDirty=true;$('spanel').hidden=false;ui();sDock();fit();draw()
+ }
+};
 window.vzStaticTransfer = {
   snapshot(){return {studioMode:st.style>=studioStart?studioModes[st.style-studioStart].id:null,style:st.style,p:{...st.p},colors:st.pts.map(x=>x.c),points:st.pts.map(x=>[x.x,x.y]),layers:LAYERS.map(x=>({...x}))};},
   styleFor(mode){const i=studioModes.findIndex(x=>x.id===mode);return i<0?null:studioStart+i;},
@@ -4306,7 +4416,7 @@ ui();
   async function importFont(data,file,target,origin){
     const name=file.name.replace(/\.[^.]+$/,'').trim() || 'Fuente personalizada';
     const face=new FontFace(name,data);
-    await face.load();document.fonts.add(face);
+    await face.load();document.fonts.add(face);window.vzProjects?.font(name,data,face);
     const group=FONTS['Mis fuentes']=FONTS['Mis fuentes']||[];
     if(!group.includes(name))group.push(name);
     if(origin===document.body.classList.contains('in-static') && target && target.type==='text' && LAYERS.includes(target)){
@@ -4341,6 +4451,7 @@ ui();
         const data=await read(file,type,row);
         progress(row,90,type==='font'?'Preparando fuente':'Preparando imagen');
         const applied=type==='font'?await importFont(data,file,target,origin):await importImage(data,file,origin);
+        window.vzProjects?.schedule();
         progress(row,100,type==='image'?'Imagen agregada':applied?'Fuente agregada y aplicada':'Fuente agregada a Mis fuentes');
         row.row.classList.remove('loading');row.row.classList.add('done');row.percent.textContent='✓';
       }catch(err){
@@ -5060,9 +5171,348 @@ wake()})();
   for(const pts of paths(W,H,'lights')){if(pts.length<2)continue;if(cfg.lights){trace(c,pts);c.strokeStyle=cfg.cable;c.lineWidth=2*unit;c.stroke();samples(pts,cfg.spacing*unit).forEach((p,i)=>{let shift=(hash(i+435)-.5)*cfg.irregular*cfg.spacing*unit*.7,off=(hash(i+321)-.5)*cfg.irregular*cfg.thick*unit*3;bulb(c,{x:p.x+Math.cos(p.angle)*shift-Math.sin(p.angle)*off,y:p.y+Math.sin(p.angle)*shift+Math.cos(p.angle)*off},unit,i,t)})}}
   if(guide&&cfg.pen&&cfg.penTarget){let pts=paths(W,H,cfg.penTarget)[0];trace(c,pts);c.lineWidth=2*unit;c.strokeStyle='#4d8dff';c.stroke();for(let p of pts){c.strokeStyle='#4d8dff';c.beginPath();c.moveTo(p.x-p.hx,p.y-p.hy);c.lineTo(p.x+p.hx,p.y+p.hy);c.stroke();for(let xy of [[p.x,p.y],[p.x+p.hx,p.y+p.hy]]){c.fillStyle='#fff';c.strokeStyle='#347bf0';c.lineWidth=2*unit;c.beginPath();c.arc(xy[0],xy[1],5*unit,0,7);c.fill();c.stroke()}}}c.restore()}
  function bind(target){let drag=null;target.addEventListener('pointerdown',e=>{if(!cfg.pen||e.button)return;let r=target.getBoundingClientRect(), x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height, hit=null;for(let i=cfg[cfg.penTarget==='lights'?'pointsLights':'pointsGarland'].length-1;i>=0;i--){let p=cfg[cfg.penTarget==='lights'?'pointsLights':'pointsGarland'][i];if(Math.hypot((x-p.x-p.hx)*r.width,(y-p.y-p.hy)*r.height)<14){hit={i,handle:true};break}if(Math.hypot((x-p.x)*r.width,(y-p.y)*r.height)<14){hit={i,handle:false};break}}if(!hit){cfg[cfg.penTarget==='lights'?'pointsLights':'pointsGarland'].push({x,y,hx:.08,hy:0});hit={i:cfg[cfg.penTarget==='lights'?'pointsLights':'pointsGarland'].length-1,handle:true}}drag=hit;e.preventDefault();e.stopImmediatePropagation();refresh()},true);addEventListener('pointermove',e=>{if(!drag)return;let r=target.getBoundingClientRect(),p=cfg[cfg.penTarget==='lights'?'pointsLights':'pointsGarland'][drag.i],x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));if(drag.handle){p.hx=x-p.x;p.hy=y-p.y}else{p.x=x;p.y=y}e.preventDefault();refresh()},true);addEventListener('pointerup',()=>drag=null,true);target.addEventListener('dblclick',e=>{if(!cfg.pen)return;let r=target.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;let i=cfg[cfg.penTarget==='lights'?'pointsLights':'pointsGarland'].findIndex(p=>Math.hypot((x-p.x)*r.width,(y-p.y)*r.height)<14);if(i>=0)cfg[cfg.penTarget==='lights'?'pointsLights':'pointsGarland'].splice(i,1);e.stopImmediatePropagation();refresh()},true)}
- build($('fx'));const staticBox=build(document.createElement('div')); window.mountXmasStatic=()=>{const target=$('sfp');if(target)target.prepend(staticBox)};window.mountXmasStatic();bind($('c'));bind($('swrap'));window.Xmas={paint,cfg};
+ build($('fx'));const staticBox=build(document.createElement('div')); window.mountXmasStatic=()=>{const target=$('sfp');if(target)target.prepend(staticBox)};window.mountXmasStatic();bind($('c'));bind($('swrap'));window.Xmas={paint,cfg,restore(state){
+  for(const k of Object.keys(cfg))if(Object.hasOwn(state,k))cfg[k]=state[k];
+  sync();els.forEach(box=>box.querySelectorAll('[data-xmas]').forEach(el=>{if(el.type==='range')el.nextElementSibling.textContent=el.value}));
+  refresh()
+ }};
 })();
 
 </script>
-</body>
+<script>
+(()=>{
+'use strict';
+const modal=$('vz-library'),grid=$('vp-grid'),nav=$('nav-projects'),msg=$('vp-msg');
+const modes={tool:'Studio',static:'Statics'},sessions={},fonts=new Map(),remote=new Map(),images=new WeakMap();
+const controls='mode dir fdir origin rhythm preset fieldPattern surfaceBackground fmt qres fps qual dur xmode video-detail custom-w custom-h loopc ovl'.split(' ');
+const uid=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),v=>v.toString(16).padStart(8,'0')).join('');
+const clone=o=>JSON.parse(JSON.stringify(o));
+let db,loading=false,timeout,alarm,serial=0;
+function note(t=''){msg.textContent=t;msg.hidden=!t}
+function status(t,state){
+ const badge=$('vp-status');clearTimeout(alarm);
+ nav.title=t||'Recientes';if(state)nav.dataset.state=state;else delete nav.dataset.state;
+ badge.textContent=t;badge.hidden=!t||modal.open;
+ if(t)alarm=setTimeout(()=>badge.hidden=true,state==='error'?5000:1300);
+}
+const unavailable='No se pudo guardar en este navegador. Descarga una copia .vizuals desde Recientes.';
+function failed(){status(unavailable,'error');note(unavailable)}
+// Miniaturas separadas de los archivos para que la cuadrícula no cargue todas las fotos.
+const ready=new Promise(resolve=>{
+ try{
+  const r=indexedDB.open('vizuals.projects',1);
+  r.onupgradeneeded=()=>{for(const name of ['cards','projects'])r.result.createObjectStore(name)};
+  r.onsuccess=()=>{db=r.result;db.onversionchange=()=>{db.close();db=null;failed()};resolve(db)};
+  r.onerror=r.onblocked=()=>resolve(null);
+ }catch{resolve(null)}
+});
+function transaction(names,write,fn){
+ return new Promise((ok,no)=>{
+  const tx=db.transaction(names,write?'readwrite':'readonly');
+  tx.onabort=()=>no(tx.error);let req;
+  try{req=fn(...names.map(n=>tx.objectStore(n)))}catch(err){tx.abort();no(err);return}
+  tx.oncomplete=()=>ok(req?.result);
+ });
+}
+const get=(store,id)=>transaction([store],false,x=>id?x.get(id):x.getAll());
+function put(card,data){return transaction(['cards','projects'],true,(a,b)=>{a.put(card,card.id);b.put(data,card.id)})}
+function fields(){
+ return Object.fromEntries(controls.map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));
+}
+function snapshot(mode){
+ const photos=Object.create(null),used=new Set();
+ const layers=LAYERS.map(({img,...layer})=>{
+  if(img?.src){if(!images.has(img))images.set(img,uid());layer.photo=images.get(img);photos[layer.photo]=img.src}
+  if(layer.font)used.add(layer.font);return layer
+ });
+ const assets=[...used].filter(x=>fonts.has(x)).map(x=>[x,fonts.get(x).bytes]);
+ const online=[...used].filter(x=>remote.has(x)).map(x=>[x,remote.get(x)]);
+ const state=mode==='tool'?{s:S,controls:fields(),colors:palette,stops:pos,center:[R.tx,R.ty],bars:BK.style,ce:CE.mode,els:ELS,elSel,tracks:KF,track:tlk,ratio:window.vzCanvasRatio||16/9}:window.vzStaticProjects.snapshot();
+ const body={mode,state,layers,holiday:window.Xmas.cfg,online};
+ const key=JSON.stringify([body,assets.map(([n])=>fonts.get(n).id)]);
+ return {key,data:()=>({...clone(body),photos,assets,selected:LAYERS.indexOf(cur),clock:mode==='tool'?{...R}:null})}
+}
+// La vista previa de las capas se toma en su fase visible.
+function preview(mode){
+ try{
+  const base=mode==='tool'?canvas:$('sc'),o=document.createElement('canvas');
+  const scale=540/Math.max(base.width,base.height,1);
+  o.width=Math.max(1,Math.round(base.width*scale));o.height=Math.max(1,Math.round(base.height*scale));
+  const c=o.getContext('2d');
+  if(mode==='tool'){
+   render(R);c.drawImage(canvas,0,0,o.width,o.height);
+   Xmas.paint(c,o.width,o.height,R.lt,false);
+   for(const l of LAYERS)drawLayer(c,{...l,inA:'none',during:'none',outA:'none',delay:0,inD:.1,hold:10,loop:false},o.width,o.height,1,1);
+  }else window.vzStaticProjects.thumbnail(c,o.width,o.height);
+  return o.toDataURL('image/jpeg',.87)
+ }catch{return ''}
+}
+const active=()=>Object.hasOwn(modes,curV)?curV:null;
+function enter(mode){
+ if(!modes[mode]){status('');return}
+ const session=sessions[mode]??={};
+ session.key=snapshot(mode).key;
+ status('',session.card?'saved':null)
+}
+function flush(force=false){
+ clearTimeout(timeout);
+ const mode=active();
+ if(!mode||loading)return;
+ if(forced||exporting){timeout=setTimeout(()=>flush(force),900);return}
+ const session=sessions[mode]??={},snap=snapshot(mode);
+ if(snap.key===session.key&&(!force||session.card))return session.pending;
+ const name=mode==='tool'?$('mode').selectedOptions[0]?.textContent:$('style')?.selectedOptions[0]?.textContent;
+ const card={id:session.card?.id||uid(),mode,name:session.card?.name||name||modes[mode],time:Date.now(),thumb:preview(mode)};
+ const data=snap.data();session.card=card;session.key=snap.key;
+ const token=++serial;
+ status('Guardando…','busy');
+ const job=db?put(card,data):ready.then(()=>put(card,data));
+ session.pending=job.then(()=>{
+  if(token===serial&&mode===active())status('Guardado','saved');
+  return true
+ }).catch(()=>{if(session.card===card)session.key=null;failed();return false});
+ return session.pending
+}
+function schedule(){
+ if(loading||!active()||modal.open||forced||exporting)return;
+ clearTimeout(timeout);timeout=setTimeout(()=>flush(),480)
+}
+for(const ev of ['input','change','click','pointerup','pointercancel','keyup'])document.addEventListener(ev,schedule,true);
+document.addEventListener('pointermove',e=>{if(e.buttons)schedule()},true);
+document.addEventListener('wheel',e=>{if(e.target.closest?.('#swrap,#panel,#spanel,canvas'))schedule()},{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+window.addEventListener('pagehide',()=>flush());
+window.addEventListener('blur',()=>flush());
+window.vzProjects={
+ enter,flush,schedule,
+ reset(mode){if(loading)return;if(active()===mode)flush();sessions[mode]={}},
+ font(name,bytes,face){fonts.set(name,{bytes,face,id:uid()});schedule()},
+ google(name,weights){remote.set(name,weights);schedule()}
+};
+enter(curV);
+ready.then(conn=>{if(!conn)failed()});
+// Formato portátil con recursos incrustados. Importar siempre crea una copia.
+const asURL=blob=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)});
+async function download(card,data){
+ const assets=await Promise.all(data.assets.map(async([n,bytes])=>[n,await asURL(new Blob([bytes],{type:'application/octet-stream'}))]));
+ const file=new Blob([JSON.stringify({format:'VIZUALS',version:1,name:card.name,design:{...data,assets}})],{type:'application/octet-stream'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=card.name.replace(/[\\/:*?"<>|]/g,'-')+'.vizuals';
+ modal.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function check(v){if(!v)throw Error('El proyecto está incompleto o contiene datos incompatibles.')}
+function validate(d){
+ check(Object.hasOwn(modes,d.mode)&&Array.isArray(d.layers)&&d.state&&d.holiday&&Array.isArray(d.assets)&&Array.isArray(d.online));
+ const s=d.state,hex=x=>/^#[A-Fa-f0-9]{6}$/.test(x);
+ check(Array.isArray(d.online)&&d.online.every(a=>Array.isArray(a)&&typeof a[0]==='string'&&typeof a[1]==='boolean'));
+ for(const [k,v] of Object.entries(window.Xmas.cfg))if(typeof v==='number')check(Number.isFinite(d.holiday[k])&&Math.abs(d.holiday[k])<=10000);
+ if(d.mode==='tool'){
+  check(Array.isArray(s.colors)&&s.colors.length>=2&&s.colors.length<=8&&s.colors.every(hex)&&s.stops.length===s.colors.length&&s.stops.every(Number.isFinite));
+  check(s.s&&s.controls&&typeof s.track==="string"&&s.track!=="__proto__"&&s.track!=="constructor"&&[...$('mode').options].some(o=>o.value===s.controls.mode)&&Number.isFinite(s.ratio)&&s.ratio>=1/32&&s.ratio<=32&&s.center.every(Number.isFinite));
+  check(Array.isArray(s.els)&&s.els.length<=6&&s.tracks&&Object.values(s.tracks).every(a=>Array.isArray(a)&&a.every(k=>Number.isFinite(k.v)&&Number.isFinite(k.t))));
+  for(const k in s.s)check(Number.isFinite(s.s[k]));
+ }else window.vzStaticProjects.validate(s,check);
+ check(d.holiday.colors.length>0&&d.holiday.colors.every(hex)&&d.holiday.colors.length<=12);
+ for(const k of ['density','extraCount','foliageDensity','spacing','sizeVar'])check(Number.isFinite(d.holiday[k])&&Math.abs(d.holiday[k])<=2000);
+ check(d.holiday.spacing>0);
+ for(const l of d.layers){
+  check((l.type==='text'||l.type==='img')&&!l.img);
+  if(l.type==='text')check(typeof l.text==='string'&&typeof l.font==='string');
+  if(l.photo)check(/^data:image\/[\w.+-]+;base64,/i.test(d.photos[l.photo]));
+ }
+}
+async function readProject(file){
+ const doc=JSON.parse(await file.text(),(key,v)=>{
+  if(['__proto__','constructor','prototype'].includes(key))throw Error('Archivo inválido.');return v
+ });
+ check(doc.format==='VIZUALS'&&doc.version===1&&typeof doc.name==='string');
+ validate(doc.design);
+ doc.design.assets=doc.design.assets.map(([n,src])=>{
+  check(typeof n==='string'&&src.startsWith('data:application/octet-stream;base64,'));
+  return [n,Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0)).buffer]
+ });
+ return doc
+}
+async function prepare(d){
+ const pics=new Map();
+ const layers=await Promise.all(d.layers.map(async({photo,...l})=>{
+  if(photo){
+   if(!pics.has(photo))pics.set(photo,new Promise((ok,no)=>{
+     const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(Error('No se pudo restaurar una foto.'));im.src=d.photos[photo]
+   }));
+   l.img=await pics.get(photo);images.set(l.img,photo)
+  }
+  return l
+ }));
+ const faces=await Promise.all(d.assets.map(async([n,bytes])=>[n,bytes,await new FontFace(n,bytes).load()]));
+ return {layers,faces}
+}
+function applyStudio(d){
+ const s=d.state;
+ for(const key of controls){
+  const el=$(key),v=s.controls[key];
+  if(el.type==='checkbox')el.checked=!!v;else if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===v))el.value=v;
+ }
+ for(const key of Object.keys(S0))setS(key,s.s[key]??S0[key]);
+ labels();setPalette(s.colors);pos.splice(0,pos.length,...s.stops);syncCols();renderPalette();
+ BK.style=s.bars;$('bstyle').value=s.bars;CE.mode=s.ce;$('cfx').value=s.ce;
+ surfaceBackground=hex2rgb($('surfaceBackground').value);
+ ELS.splice(0,ELS.length,...s.els);elSel=s.elSel;elFor=+$('mode').value;
+ for(const k of Object.keys(KF))delete KF[k];Object.assign(KF,s.tracks);tlsel=null;tlk=s.track;
+ setPos(...s.center);Object.assign(R,newState(),d.clock);updExtra();
+ window.vzCanvasRatio=s.ratio;document.documentElement.style.setProperty('--canvas-ratio',String(s.ratio));
+ syncResolutionFPS();$('xmode').onchange();applyDock();refreshCustomPreview();tab(1);dirty=true
+}
+function addFamily(n){
+ const list=FONTS['Mis fuentes']??=[];
+ if(!list.includes(n))list.push(n)
+}
+async function openDesign(card,d,imported=false){
+ validate(d);
+ const prepared=await prepare(d);
+ if(await flush()===false&&!confirm('El proyecto actual no se guardó en este navegador. ¿Continuar y reemplazarlo?'))throw Error('Descarga una copia del diseño actual antes de abrir otro proyecto.');
+ const mode=d.mode;
+ if(swapping||forced||exporting)throw Error('Espera a que termine la operación actual.');
+ loading=true;
+ try{
+  if(curV!==mode){
+   go(mode);
+   for(let n=0;n<120&&curV!==mode;n++)await new Promise(r=>setTimeout(r,25));
+   if(curV!==mode)throw Error('No se pudo abrir el editor.')
+  }
+  for(const [n,bytes,face] of prepared.faces){
+   if(fonts.has(n))document.fonts.delete(fonts.get(n).face);
+   document.fonts.add(face);fonts.set(n,{bytes,face,id:uid()});addFamily(n)
+  }
+  for(const [n,weights] of d.online){
+   if(!remote.has(n)){
+    const link=document.createElement('link');link.rel='stylesheet';
+    link.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(n).replace(/%20/g,'+')+(weights?':wght@400;700':'')+'&display=swap';
+    link.onload=()=>document.fonts.ready.then(()=>window.refreshXmasStatic());
+    document.head.append(link);remote.set(n,weights)
+   }
+   addFamily(n)
+  }
+  LAYERS.splice(0,LAYERS.length,...prepared.layers);cur=LAYERS[d.selected]||LAYERS[0]||null;
+  if(mode==='tool')applyStudio(d);else window.vzStaticProjects.restore(d.state);
+  window.Xmas.restore(d.holiday);
+  refreshList();buildEd();window.refreshXmasStatic();
+  sessions[mode]={card,key:imported?null:snapshot(mode).key};
+  modal.close();status('',imported?null:'saved')
+ }finally{loading=false}
+ if(imported)flush(true)
+}
+function el(tag,cls,text){
+ const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node
+}
+function filename(str){return str.trim().slice(0,80)||'Sin título'}
+const menu=el('div');menu.id='vp-menu';menu.hidden=true;modal.append(menu);
+let busy=false;
+async function run(action){
+ if(busy)return;
+ busy=true;menu.hidden=true;note();modal.setAttribute('aria-busy','true');
+ try{await action()}catch(e){note(e.message||'No se pudo completar la operación.')}
+ finally{busy=false;modal.removeAttribute('aria-busy')}
+}
+function ask(card,remove=false){
+ const box=el('dialog','vp-prompt'),title=el('h2','',remove?'¿Eliminar este proyecto?':'Nombre del proyecto');
+ const form=el('form'),field=el('input'),cancel=el('button','','Cancelar'),ok=el('button','',remove?'Eliminar':'Guardar');
+ field.maxLength=80;field.value=card.name;field.required=true;field.setAttribute('aria-label','Nombre');
+ cancel.type='button';cancel.onclick=()=>box.close();
+ form.append(title,remove?el('p','','Se eliminará «'+card.name+'» de este navegador.'):field,cancel,ok);
+ box.append(form);modal.append(box);
+ form.onsubmit=e=>{e.preventDefault();box.close('yes')};
+ return new Promise(resolve=>{
+  box.onclose=()=>{box.remove();resolve(box.returnValue==='yes'?filename(field.value):null)};
+  box.showModal();if(remove)cancel.focus();else field.select()
+ })
+}
+async function rename(card,remove=false){
+ const n=await ask(card,remove);if(!n)return;
+ const session=sessions[card.mode];
+ if(remove){
+  await transaction(['cards','projects'],true,(a,b)=>{a.delete(card.id);b.delete(card.id)});
+  if(session?.card?.id===card.id){session.card=null;status('')}
+ }else{
+  card.name=n;
+  await transaction(['cards'],true,a=>a.put(card,card.id));
+  if(session?.card?.id===card.id)session.card=card
+ }
+ await list()
+}
+async function project(card){
+ const d=await get('projects',card.id);
+ if(!d)throw Error('Este proyecto ya no está disponible.');
+ return d
+}
+function options(card,button){
+ menu.replaceChildren();
+ function item(label,fn,cls){
+  const b=el('button',cls,label);b.onclick=()=>run(fn);menu.append(b)
+ }
+ item('Cambiar nombre',()=>rename(card));
+ item('Duplicar',async()=>{const copy={...card,id:uid(),time:Date.now(),name:filename(card.name+' · Copia')};await put(copy,await project(card));await list()});
+ item('Descargar .vizuals',async()=>download(card,await project(card)));
+ item('Eliminar',()=>rename(card,true),'vp-danger');
+ menu.hidden=false;
+ const r=button.getBoundingClientRect();
+ menu.style.left=Math.max(6,r.right-menu.offsetWidth)+'px';
+ menu.style.top=(r.bottom+menu.offsetHeight+8>innerHeight?r.top-menu.offsetHeight-4:r.bottom+4)+'px';
+ menu.firstChild.focus()
+}
+function tile(card){
+ const node=el('article','vp-card'),cover=el('button','vp-cover'),meta=el('div','vp-meta'),info=el('div');
+ cover.setAttribute('aria-label','Editar '+card.name);
+ if(card.thumb){const img=el('img');img.alt='';img.loading='lazy';img.src=card.thumb;cover.append(img)}
+ cover.append(el('span','',modes[card.mode]));
+ const title=el('button','vp-name',card.name);title.title='Cambiar nombre';
+ title.onclick=()=>run(()=>rename(card));
+ cover.onclick=()=>run(async()=>openDesign(card,await project(card)));
+ const date=new Date(card.time).toLocaleString('es-SV',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ info.append(title,el('div','vp-sub',date));
+ const more=el('button','vp-more','•••');more.setAttribute('aria-label','Opciones de '+card.name);
+ more.onclick=()=>options(card,more);
+ meta.append(info,more);node.append(cover,meta);return node
+}
+async function list(){
+ grid.replaceChildren();
+ const cards=db?(await get('cards')).sort((a,b)=>b.time-a.time):[];
+ for(const card of cards)grid.append(tile(card));
+ if(!cards.length){
+  const empty=el('div','vp-empty');
+  empty.append(el('strong','',db?'Aquí aparecerán tus diseños':'Guardado local no disponible'),el('span','',db?'Edita un fondo en Studio o Statics y se guardará automáticamente.':'Puedes seguir abriendo y descargando archivos .vizuals.'));
+  grid.append(empty)
+ }
+ $('vp-note').textContent=cards.length?cards.length+(cards.length===1?' proyecto guardado':' proyectos guardados')+' en este navegador':'Proyectos de Studio y Statics';
+ $('vp-save').hidden=!active();
+}
+nav.onclick=e=>{
+ e.preventDefault();
+ if(swapping||forced||exporting)return;
+ modal.showModal();modal.scrollTop=0;nav.classList.add('on');
+ run(async()=>{const saved=await flush();await ready;await list();if(!db||saved===false)note(unavailable)})
+};
+modal.onclose=()=>{menu.hidden=true;nav.classList.remove('on')};
+modal.oncancel=e=>{if(!menu.hidden||loading){menu.hidden=true;e.preventDefault()}};
+modal.onscroll=()=>menu.hidden=true;
+modal.onpointerdown=e=>{if(!menu.contains(e.target))menu.hidden=true};
+modal.onclick=e=>{if(e.target===modal&&!loading)modal.close()};
+$('vp-close').onclick=()=>{if(!loading)modal.close()};
+$('vp-save').onclick=()=>run(async()=>{
+ const mode=active();if(!mode)return;
+ const saved=await flush(true);
+ const card=sessions[mode].card;
+ await download(card,snapshot(mode).data());await list();
+ note(saved===false?unavailable:'Se solicitó la descarga de «'+card.name+'.vizuals».')
+});
+$('vp-import').onclick=()=>$('vp-file').click();
+$('vp-file').onchange=e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ run(async()=>{
+  const doc=await readProject(file);
+  await openDesign({id:uid(),mode:doc.design.mode,name:filename(doc.name),time:Date.now()},doc.design,true)
+ })
+};
+})();
+
+</script></body>
 </html>
