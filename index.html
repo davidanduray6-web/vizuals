@@ -9688,7 +9688,7 @@ function clip(l,lane){
  }
 }
 function draw(){
- if(!active()||dragging)return;meta61.clear();for(const l of LAYERS)if(l===cur)sync61(l);else timing61(l);for(const l of opened)if(l&&!LAYERS.includes(l))opened.delete(l);
+ if(!active()||dragging)return;if(stat())motionChanged71();meta61.clear();for(const l of LAYERS)if(l===cur)sync61(l);else timing61(l);for(const l of opened)if(l&&!LAYERS.includes(l))opened.delete(l);
  if(selected&&!LAYERS.includes(selected)||!bg&&selected!==cur||stat()&&bg&&cur){selected=cur;prop='xy';bg=false;marker=null;editing=false}
  if(!selected&&cur&&!bg)selected=cur;
  const defs=fields(selected);if(!Object.hasOwn(defs,prop)){prop=Object.keys(defs)[0]||'';marker=null;editing=false}
@@ -9736,7 +9736,43 @@ $('len59').onchange=()=>{const n=clamp(+$('len59').value||1,stat()?.25:1,stat()?
 for(const id of ['dur','seconds57'])for(const ev of ['input','change'])$(id).addEventListener(ev,()=>{if(+$(id).value>=+$(id).min&&stat()===(id==='seconds57')){LAYERS.forEach(l=>sync61(l));schedule()}});
 $('less59').onclick=()=>{zoom=Math.max(1,zoom/1.5);draw()};$('moreZoom59').onclick=()=>{zoom=Math.min(12,zoom*1.5);draw()};
 function fit(){if(stat())window.sFit();else if(!forced)resize();window.dispatchEvent(new Event('vz59seek'));schedule()}
-$('fold59').onclick=()=>{const folded=document.body.classList.toggle('fold59');$('fold59').textContent=folded?'⌃':'⌄';fit()};
+// Statics starts compact on each visit. Preserve Studio's own fold state.
+let staticVisit71=false,studioFold71=false,motion71=new WeakMap();
+function fold71(folded){
+ const b=$('fold59');
+ document.body.classList.toggle('fold59',folded);
+ b.textContent=folded?'⌃':'⌄';
+ b.setAttribute('aria-expanded',String(!folded));
+ b.title=folded?'Expandir línea de tiempo':'Minimizar línea de tiempo'
+}
+function flags71(l){
+ const effect=v=>v&&v!=='none'&&v!=='same';
+ return (effect(l.inA)?1:0)|(effect(l.outA)?2:0)|(effect(l.during)?4:0)|
+  (l.speed56?8:0)|(l.swing56?16:0)|(l.tube61&&l.rate61?32:0)|
+  (l.keys59&&Object.values(l.keys59).some(a=>a?.length)?64:0)|
+  (l.delay>0||l.clip59&&l.clip59<D()-.001?128:0)
+}
+function visit71(){
+ if(stat()===staticVisit71)return;
+ staticVisit71=stat();motion71=new WeakMap();
+ if(staticVisit71){
+  studioFold71=document.body.classList.contains('fold59');
+  for(const l of LAYERS)motion71.set(l,flags71(l));
+  fold71(true)
+ }else fold71(studioFold71)
+}
+function motionChanged71(){
+ let reveal=false;
+ for(const l of LAYERS){
+  const flags=flags71(l);
+  if(flags&~(motion71.get(l)||0))reveal=true;
+  motion71.set(l,flags)
+ }
+ if(reveal&&document.body.classList.contains('fold59')){fold71(false);fit()}
+}
+$('fold59').onclick=()=>{fold71(!document.body.classList.contains('fold59'));fit()};
+visit71();
+window.addEventListener('vz-view',visit71);
 $('resize59').onpointerdown=e=>{const h=rail.offsetHeight;gesture(e,v=>{rail.parentElement.style.setProperty('--custom59',clamp(h+e.clientY-v.clientY,136,innerHeight*.58)+'px')},fit)};
 window.addEventListener('vz-view',()=>{undo61=null;clear61();cancel60();marker=null;bg=false;selected=cur;editing=false;opened.clear();api.paused=false;zoom=1;schedule()});
 window.addEventListener('resize',schedule);
