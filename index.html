@@ -990,7 +990,7 @@ html[data-theme=dark] #rail59{--ink:#f1f2f8;--paper:#212227;--chip:#303137;--sub
 
   <div class="vzscroll" id="vzstudio"><section class="tab" id="fx">
     <div class="row"><span>Tipo</span>
-      <select id="mode"><optgroup label="Básicos"><option value="61">Sólido</option></optgroup><optgroup label="Colección de luz"><option value="62">Franjas satinadas</option><option value="64">Seda granular</option><option value="65">Eslabones de luz</option><option value="68">Prismas radiales</option><option value="43">Niebla polar</option><option value="44">Meridiano</option><option value="37">Pozo de luz</option><option value="45">Seda esmeralda</option><option value="46">Órbita</option><option value="38">Prisma nocturno</option><option value="39">Estelas de luz</option><option value="40">Reflejo azul</option><option value="41">Pigmento</option><option value="48">Bruma luminosa</option><option value="52">Barras · Corazón</option><option value="53">Tubos de luz 3D</option><option value="55">Columnas de cristal</option><option value="56">Cristal apilado</option><option value="57">Espectro plegado</option><option value="58">Óptica estriada</option><option value="59">Gotas prismáticas</option><option value="60">Sol difuso</option></optgroup>
+      <select id="mode"><optgroup label="Básicos"><option value="61">Sólido</option></optgroup><optgroup label="Colección de luz"><option value="62">Franjas satinadas</option><option value="64">Seda granular</option><option value="65">Eslabones de luz</option><option value="66">Vidrio esmerilado</option><option value="67">Trama refractada</option><option value="43">Niebla polar</option><option value="44">Meridiano</option><option value="37">Pozo de luz</option><option value="45">Seda esmeralda</option><option value="46">Órbita</option><option value="38">Prisma nocturno</option><option value="39">Estelas de luz</option><option value="40">Reflejo azul</option><option value="41">Pigmento</option><option value="48">Bruma luminosa</option><option value="52">Barras · Corazón</option><option value="53">Tubos de luz 3D</option><option value="55">Columnas de cristal</option><option value="56">Cristal apilado</option><option value="57">Espectro plegado</option><option value="58">Óptica estriada</option><option value="59">Gotas prismáticas</option><option value="60">Sol difuso</option></optgroup>
         <option value="0" selected>Rayos</option><option value="1">Espiral</option><option value="2">Ondas</option>
         <option value="3">Túnel</option><option value="4">Caleidoscopio</option><option value="5">Barras</option><option value="6">Barras onduladas</option><option value="7">Cuadrícula</option><option value="8">Anillos</option><option value="9">Rombos</option><option value="10">Flor</option><option value="11">Rayos de luz y piso</option><option value="12">Cortina de rayos</option><option value="13">Piso curvo</option>
       <optgroup label="Degradados animados"><option value="14">Degradado irregular</option><option value="15">Radial ramp</option><option value="16">Blurred</option><option value="17">Edgy</option><option value="18">Landscape</option><option value="19">Multicolor</option><option value="20">Retro</option><option value="21">Duotone</option><option value="23">Volume mesh</option><option value="24">Banding gradient</option></optgroup><optgroup label="Efectos"><option value="25">Holográfico</option></optgroup><optgroup label="Estilos de referencia"><option value="26">Ondas distorsionadas</option><option value="27">Mármol líquido</option><option value="28">Niveles topográficos</option><option value="29">Zebra hipnótico</option><option value="30">Cinta escalonada</option><option value="31">Arco de luz</option><option value="32">Abanico plegado</option><option value="33">Cinta líquida 3D</option></optgroup><optgroup label="Superficies y ruido"><option value="34">Vertex Deformation</option><option value="35">Noise Gradients</option></optgroup><optgroup label="Malla"><option value="36">Malla de degradado</option></optgroup></select></div>
@@ -2528,8 +2528,8 @@ const Luz49=(()=>{
 [65, "Eslabones de luz", "Eslabones de luz", "4544ff fa3895 18fab2 316dff c8faff ff2837 ff8a00 4544ff", "Piezas|Distancia|Radio|Longitud|Emisión|Difusión", [3, 61, 34, 73, 80, 48, 50, 50, 50, 50, 5, 0, 1, 38, 22], 12]
 ,
 
-[68,"Prismas radiales","Prismas radiales","03050c 072c7c 1260f5 38cbff ecfaff ffd48c","Prismas|Longitud|Apertura|Corte angular|Intensidad de luz|Halo",[19,39,52,75,65,56,50,50,50,50,1],12],
-
+[66,"Vidrio esmerilado","Vidrio esmerilado","a92a06 f76605 ffa61b ffd98f fff9e7","Estrías|Refracción|Rugosidad|Distorsión vertical|Reflejo|Difusión",[8,72,53,60,62,55,50,50,50,50,6],12],
+[67,"Trama refractada","Trama refractada","d52d09 f75e13 ffb45f fff4c7 fffcf0","Canales|Desvío de tinta|Textura del papel|Arrastre vertical|Brillo de tinta|Suavidad",[9,44,29,12,39,48,50,50,50,50,12],12]
  ].map(([mode,name,label,pal,names,values,period,nodes],i)=>({mode,name,label,pal:pal.split(' ').map(x=>'#'+x),labels:[...names.split('|'),'Centro X','Centro Y','Rotación','Escala','Grano'],values,period:i>=18?12:period,nodes,id:mode>=66?mode-35:mode>=64?i+2:i+1}));
  // Mantener las variantes de v49 y ofrecer también accesos directos.
  const direct=new Map([[16,43],[12,44],[6,45],[8,46]]);
@@ -2561,8 +2561,10 @@ const Luz49=(()=>{
  Object.assign(lookup(64).values,{34:45,35:60,36:50,37:50,38:0,39:52,40:33,41:50});
  Object.assign(lookup(65).values,{35:25,36:50,37:50,38:57,39:0});
 
- Object.assign(lookup(68).values,{11:36,13:0,14:37,34:65,35:5,36:62,37:65,38:35,39:45,40:52,41:1});
-
+ Object.assign(lookup(66).values,{11:24,13:18,14:23,34:72,35:10,36:45,37:72,38:42,39:22,40:40,41:1});
+ Object.assign(lookup(67).values,{11:18,13:24,14:46,34:40,35:22,36:35,37:60,38:53,39:84,40:55,41:1});
+ Object.assign(lookup(66).values,{42:50,43:50,44:50,45:50,46:50,47:50,48:50,49:50});
+ Object.assign(lookup(67).values,{42:50,43:50,44:50,45:50,46:50,47:0,48:50,49:50,50:50,51:50});
  const hues72=[[.69,.74,.22,.13],[.71,.865,.17,.19],[.21,.42,.59,.98],[.37,.59,.37,.97],[.09,.42,.35,.16],[.05,.62,.37,.07],[.06,.53,.17,.72],[.84,.48,.17,.65]];
  const levels72=[[.33,1.05,.38,.15],[1.15,1.25,.52,.26],[.31,1.1,.77,.18],[.44,1.1,.5,.24],[.11,.63,.86,.36],[.05,.85,.47,.19],[.23,1.1,.38,1.05],[.43,1.1,.33,.83]];
  const cache=new WeakMap();
@@ -3359,44 +3361,60 @@ void main(){
   col=mix(col,body+col*sat(U.y+.58*sat(1.-d*3.)),1.-smoothstep(.994,1.008,norm));
   col+=hue*e*(.16+lit)*bell((norm-1.)*(8.+56.*(1.-U.w)));
  }
-#elif LOOK == 33
- // Radial, tapered prismatic blades with angled end cuts and color diffraction.
- float count=max(4.,floor(a*100.+.5)),clock=t*floor(V.w*100.+.5);
- float radius=.13+.91*b;
- float phi=atan(y,x)+D.x*.55*sin(clock);
- float sector=phi/tau*count;
- vec3 glow=vec3(0.),body=vec3(0.);
- float best=0.;
- for(int k83=-2;k83<=2;k83++){
-  float j83=floor(sector+.5)+float(k83);
-  float index83=mod(j83,count),seed83=hash(vec2(index83,D.w*21.+1.));
-  float angle83=j83*tau/count-D.x*.55*sin(clock)+.11*U.x*sin(index83*2.4+clock);
-  vec2 dir83=vec2(cos(angle83),sin(angle83)),side83=vec2(-dir83.y,dir83.x);
-  float along=dot(p,dir83),cross83=dot(p,side83);
-  float len=radius*(1.-U.x*.55*seed83)*(1.+V.x*.20*sin(clock+index83*1.6));
-  float w=max(.001,(max(0.,along)+.025)*tan(pi/count)*(.18+1.13*c));
-  float cutAngle=(d-.5)*3.1+U.x*.95*sin(index83*2.4);
-  float outer=along-len+cross83*cutAngle;
-  float inner=.018+U.y*.16-along;
-  float dist=max(max(outer,inner),abs(cross83)-w);
-  float aa=1.25/min(rect.z,rect.w);
-  float mask=1.-smoothstep(-aa,aa,dist);
-  float sideU=sat(.5+.5*cross83/w);
-  float longU=sat(along/max(.001,len));
-  float refr83=sat(.11+.53*sideU+.15*pow(longU,.65)+.42*sin(index83*1.9+D.w*8.+clock)*U.z);
-  vec3 hue=ramp(refr83);
-  float glint=pow(sat(sideU),9.+18.*(1.-V.y))+pow(sat(1.-sideU),16.);
-  float endlight=exp(-abs(outer)/(.003+.025*V.y));
-  vec3 bright=ramp(.88+.12*sideU);
-  vec3 blade=hue*(.45+e*.70)*(.35+.65*sin(sideU*pi*.85))+bright*(e*.52*glint+U.w*.54*endlight);
-  blade*=.75+.25*longU;
-  float strength=mask*(.65+.35*seed83);
-  if(strength>best){body=blade;best=strength;}
-  glow+=hue*e*exp(-max(dist,0.)/(.008+.13*f))*smoothstep(-.025,.04,along)*(.22+.32*glint);
- }
- col=pal[0].rgb*.4+glow*(.55+.6*f);
- col=mix(col,body+glow*.28,sat(best));
- col+=ramp(.65)*e*.36*bell(length(p)/(.025+.10*V.z));
+#elif LOOK == 31 || LOOK == 32
+ // Frosted flutes: irregular continuous lens profile, translucent color field,
+ // elongated highlights and micro-surface normal disturbance.
+ float density=max(2.,floor(a*100.+.5));
+ float clock=t*floor(V.w*100.+.5);
+ vec2 q=p+vec2(D.x*.35*sin(clock),D.z*.29*(cos(clock)-1.));
+ float u0=q.x*density;
+ float warp=U.x*(.62*sin(u0*.86+D.w*19.)+.35*sin(u0*.47-D.w*7.));
+ float coord=u0+warp+U.y*.45*sin(q.y*(1.5+6.*U.z)+clock);
+ float rib=fract(coord);
+ float lens=sin(tau*rib);
+ #if LOOK == 31
+ lens=mix(lens,sign(lens)*pow(abs(lens),exp2(3.*(J.x-.5))),.95);
+ #endif
+ float micro=noise2(q*vec2(95.,160.)*(.35+2.6*V.x))-.5;
+ float surface=noise2(q*vec2(27.,51.)*(.35+2.6*V.x))-.5;
+ float refractX=b*lens/(density*.67)+c*(micro*.014+surface*.018);
+ vec2 z=q+vec2(refractX, d*.27*sin(tau*rib)*sin(q.y*2.3+clock));
+ float yy=z.y/(.6+3.*U.w);
+ float broad=.48+.28*sin(7.*z.x+3.1*yy+1.3*D.w)+.26*cos(4.5*z.x-8.5*yy+.8*sin(clock));
+ broad+=.13*sin(18.*z.x+3.*yy+clock)+.22*(noise2(vec2(7.*z.x,3.*yy)+D.w*23.)-.5);
+ #if LOOK == 32
+ float cross0=sin((yy+J.z*.0924*sin((2.+6.*K.x)*z.x+clock)+.22*(K.z-.5)*sin(clock))*14.8*exp2(3.*(J.x-.5)))+1.7*(J.y-.5);
+ float gain85=2.8*exp2((J.w-.5)*5.);
+ float bands=.51+.49*(gain85*cross0/sqrt(1.+gain85*gain85*cross0*cross0));
+ broad=mix(broad,bands, .216+.78*O.x);
+ broad+=.24*O.y*sin(z.x*19.+3.*cross0);
+ #endif
+ #if LOOK == 31
+ broad+=.55*(J.y-.5)*surface+.24*(K.z-.5)*sin(5.*z.x+clock);
+ broad=mix(broad,.5,sat(2.*J.z-1.)*.75);
+ broad=.5+(broad-.5)*(1.+max(0.,1.-2.*J.z));
+ #endif
+ float diffuse=sat(broad);
+ float haze=sat(broad+(noise2(vec2(z.x*5.,yy*3.))-.5)*.12);
+ col=ramp(mix(diffuse,haze,f*.75));
+ float rim=pow(max(0.,cos(tau*rib+V.z*pi)),16.-13.*f);
+ float highlight=(.08+.92*smoothstep(.28,.94,broad+.22*surface))*rim;
+ float light=e*(.34*highlight+.23*pow(sat(broad),3.));
+ col=mix(col,ramp(1.),sat(light)); // brightest chosen palette color
+ #if LOOK == 31
+ float strip85=exp(-sq(min(rib,1.-rib)/(.007+.16*K.x)));
+ col*=1.-.18*J.w*strip85;
+ col+=.30*(K.y-.5)*rim+.23*(K.w-.5)*micro;
+ #endif
+ col*=1.-c*.15*pow(abs(lens),1.5)*(1.-f*.6);
+ col+=c*(surface*.09+micro*.05)+e*.10*surface*highlight;
+ #if LOOK == 32
+ float angle85=K.y*tau;
+ vec2 mesh=mat2(cos(angle85),sin(angle85),-sin(angle85),cos(angle85))*p*(110.+280.*V.x);
+ mesh.y*=exp2(3.*(K.w-.5));
+ float weave=sin(mesh.x*pi)*sin(mesh.y*pi);
+ col*=1.-V.y*.145*(.5+.5*weave);
+ #endif
 #elif LOOK == 30
  float pitch72=lens58.z*pi/180.;
  vec2 first72=mat2(cos(pitch72),-sin(pitch72),sin(pitch72),cos(pitch72))*p;
@@ -3937,7 +3955,7 @@ void main(){
    const el=document.createElement('label');el.innerHTML='<span>'+label+'</span><input type="range" min="0" max="'+max+'" step="'+step+'"><span></span>';
    const input=el.children[1];input.dataset.param=k;
    const spec=({'17:12':'turn','17:35':'side','17:173':'side','5:11':'center','18:11':'center','29:14':'half','20:5':'lean','10:2':'slope','2:11':'slope','21:11':'fold','6:14':'tiltLight','11:11':'sun'})[o.id+':'+k.slice(2)];
-   if(k==='lx8')input.dataset.deg75='center';
+   if(o.id===32&&k==='lx47')input.dataset.deg75='turn';else if(k==='lx8')input.dataset.deg75='center';
    else if(k==='lx152')input.dataset.deg75='direct';
    else if(spec)input.dataset.deg75=spec;
    else if(label==='Ángulo del patrón')input.dataset.deg75='turn';
@@ -3968,11 +3986,16 @@ void main(){
     const r=slider('lx'+i,title,hi,step),el=r.children[1];el.min=lo;el.value=s['lx'+i]??neutral(i);if(i!==8)r.lastChild.textContent=el.value;return r
    };
    const group72=(title,list,open=false)=>fxGroup(host,title,list.map(args=>knob(...args)),open);
-   if(o.id===33){
-    group72(o.name,o.labels.slice(0,6).map((name,i)=>i===0?[i,name,4,40]:[i,name]),true);
-    group72('Geometría de prismas',[[34,'Variación de piezas'],[35,'Abertura central'],[37,'Brillo del corte'],[39,'Difusión del filo'],[40,'Resplandor central'],[14,'Semilla']],true);
-    group72('Material',[[36,'Dispersión cromática']],true);
-    group72('Movimiento',[[11,'Giro oscilante'],[38,'Respiración'],[41,'Ciclos',0,6]],false);
+   if(o.id===31){
+    group72('Vidrio esmerilado',[[0,'Estrías',2,60],[34,'Variación de ancho'],[42,'Perfil del bisel'],[1,'Refracción'],[3,'Distorsión vertical'],[37,'Estiramiento óptico']],true);
+    group72('Escarchado',[[2,'Rugosidad'],[38,'Escala del esmerilado'],[43,'Relieve de superficie'],[49,'Microtextura'],[44,'Opacidad de la neblina'],[14,'Semilla']],true);
+    group72('Bordes y reflejos',[[4,'Reflejo'],[5,'Difusión'],[40,'Posición del reflejo'],[45,'Sombra de canal'],[46,'Ancho de sombra'],[47,'Intensidad del filo']]);
+    group72('Movimiento del vidrio',[[35,'Ondulación de estrías'],[36,'Frecuencia de onda'],[48,'Barrido de luz'],[11,'Recorrido horizontal'],[13,'Recorrido vertical'],[41,'Ciclos',0,6]]);
+   }else if(o.id===32){
+    group72('Bandas de tinta',[[42,'Densidad de bandas'],[43,'Ancho de tinta'],[44,'Curvatura de bandas'],[46,'Frecuencia de curva'],[45,'Definición del borde'],[50,'Cobertura de tinta'],[51,'Variación tonal']],true);
+    group72('Trama de impresión',[[39,'Intensidad de trama'],[38,'Densidad del tejido'],[47,'Ángulo de trama'],[49,'Proporción del punto'],[2,'Textura del papel'],[14,'Semilla']],true);
+    group72('Refracción de tinta',[[0,'Canales',2,60],[1,'Desvío de tinta'],[3,'Arrastre vertical'],[34,'Irregularidad del canal'],[37,'Estiramiento'],[4,'Brillo de tinta'],[5,'Suavidad'],[40,'Posición del brillo']]);
+    group72('Movimiento de la trama',[[48,'Desplazamiento de bandas'],[35,'Ondulación de canal'],[36,'Frecuencia de refracción'],[11,'Recorrido horizontal'],[13,'Recorrido vertical'],[41,'Ciclos',0,6]]);
    }else if(o.id===17){
     function angle74(key='lx79'){
      const group=mk('div',{className:'angle68'}),i=mk('input',{type:'number',step:'any',value:s[key]}),list=mk('select');
@@ -4644,10 +4667,7 @@ for(const [i,o] of Luz49.specs.entries()){
  o.presetName=lightPaletteNames[i]||o.name;const p=[...$('preset').options].find(x=>x.textContent===o.presetName);
  if(p){o.presetIndex=+p.value;o.pal=PRESETS[o.presetIndex].slice()}
 }
-const radialRose83=['#160305','#681038','#c62963','#ff679a','#ffac96','#fff1b4'];
-color53['Prisma rosa y oro']=radialRose83;
-for(const o of Luz49.specs)if(o.mode>=66)color53[o.name]=o.pal.slice();
-$('preset').add(new Option('Prisma rosa y oro',String(PRESETS.length)));PRESETS.push(radialRose83);
+for(const o of Luz49.specs)if(o.mode===66||o.mode===67)color53[o.name]=o.pal.slice();
 const NEWPAL = { 18:9, 20:8, 21:12, 25:5, 34:fieldPaletteStart, 35:fieldPaletteStart+1 };
 $('mode').addEventListener('change', () => {
   const m = +$('mode').value;
@@ -8438,7 +8458,7 @@ const studioModes=Array.from(document.querySelectorAll('#mode option')).map(o=>(
 const studioStart=STY.length;
 const meshStyle=studioStart+studioModes.findIndex(o=>o.id===36);
 // Los índices de Statics se guardan en Recientes. Mantener el orden de la v49.
-studioModes.push(...Luz49.specs.map(o=>({id:o.entry,name:o.name})).concat({id:63,name:""},...[66,67,69,70].map(id=>({id,name:""}))).sort((a,b)=>a.id-b.id));
+studioModes.push(...Luz49.specs.map(o=>({id:o.entry,name:o.name})).concat({id:63,name:""},...[68,69,70].map(id=>({id,name:""}))).sort((a,b)=>a.id-b.id));
 function lightOptions(){
  return Luz49.specs.filter(o=>o.mode!==61).map(o=>{
    const i=studioStart+studioModes.findIndex(x=>x.id===o.entry);
@@ -8724,7 +8744,7 @@ function sOff(){       // parámetros que no cambian nada en el estilo elegido
 }
 function eRows(){ elEditor($('erows'), { addEl: o => { if (st.els.length >= 6) return false; st.els.push(o); st.esel = st.els.length - 1; sDirty = true; eRows(); handles(); draw(); return true; }, list: st.els, get sel(){ return st.esel; }, set sel(v){ st.esel = v; }, cb: () => { handles(); draw(); }, add: (x, y) => { if (st.els.length < 6) { st.els.push(newEl(SEL[st.style], x, y)); st.esel = st.els.length - 1; eRows(); handles(); draw(); } } }); }
 function ui(){
-  if([66,67,69,70].includes(lightID())){st.style=defaultStatic82;Object.assign(st.p,STY[defaultStatic82][1]);lightPalette(Luz49.lookup(38))}
+  if([68,69,70].includes(lightID())){st.style=defaultStatic82;Object.assign(st.p,STY[defaultStatic82][1]);lightPalette(Luz49.lookup(38))}
   if(lightID()===63){st.style=studioStart+studioModes.findIndex(o=>o.id===62);Object.assign(st.p,Luz49.defaults(Luz49.lookup(62)))}
   if(lightID()===60&&st.p.lx58==null){const defaults=Luz49.defaults(Luz49.lookup(60));for(const k in defaults)st.p[k]??=defaults[k]}
   if(lightID()===52){st.style=studioStart+studioModes.findIndex(o=>o.id===5);st.p.lxHeart=1;st.p.lx=0}
