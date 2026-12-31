@@ -1182,7 +1182,63 @@ body:is(.in-tool,.in-static) #site #mute105{display:grid;place-items:center;marg
 #paintPop131 .history131 button{width:27px;height:27px;border:1px solid #8887;border-radius:50%}
 body.in-tool.mask131 #viz-extent,body.in-static.mask131 #sc{opacity:0!important}
 body.mask131:is(.in-static,.in-tool) :is(#ov,#sov){background:repeating-conic-gradient(#8882 0 25%,#8885 0 50%) 0 0/18px 18px}
-</style></head>
+</style><style>
+#vz-library #new136{width:40px;height:40px;padding:0}
+#vz-library #new136 svg{width:21px;height:21px}
+#shelf136{display:flex;gap:10px;padding:4px 1px 10px;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+.folder136{flex:0 0 158px;position:relative;min-width:0}
+#vz-library .open136{width:100%;padding:14px 10px 11px;display:flex;flex-direction:column;gap:0;border-radius:17px;background:transparent;border:1px solid transparent}
+#vz-library .open136:is(:hover,[aria-pressed=true]),#vz-library .folder136:focus-within .open136{background:var(--field);opacity:1}
+#vz-library .open136[aria-pressed=true]{border-color:var(--line)}
+#vz-library .more136{position:absolute;top:4px;right:3px;background:var(--bg);border:1px solid var(--line);width:26px;height:26px;padding:0;font-size:11px;letter-spacing:1px}
+.art136{width:108px;height:80px;position:relative;isolation:isolate;margin:0 auto 10px;pointer-events:none}
+.art136>div{position:absolute;border-radius:9px}
+.back136{inset:9px 2px 0;background:var(--folder);filter:brightness(.76)}
+.back136:before{content:"";position:absolute;left:0;top:-9px;width:46%;height:21px;background:inherit;border-radius:8px 7px 0 0;transform:skewX(30deg);transform-origin:left top}
+.sheet136{inset:15px 8px 4px;background:#fff;box-shadow:0 -2px 0 #ffffff75;transform:rotate(-2deg)}
+.face136{inset:21px 0 0;background:linear-gradient(#ffffff27,transparent 70%),var(--folder);display:grid;place-items:center;box-shadow:inset 0 1px 0 #fff6,inset 0 0 0 1px #0001,0 4px 7px #0002;transition:transform .16s;transform-origin:center bottom}
+.face136 span{font-weight:700;letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere;text-align:center;max-width:98px;max-height:55px;overflow:hidden}
+.folder136.over136 .face136{transform:perspective(200px) rotateX(-24deg)}
+#vz-library .over136{outline:2px solid var(--fg);outline-offset:-3px;border-radius:17px;background:var(--field)}
+.open136 strong,#vz-library #path136 button{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.open136 small{font:400 12px system-ui;margin-top:3px;opacity:.68}
+#path136{display:flex;gap:5px;align-items:center;border-top:1px solid var(--line);padding-top:15px;margin:6px 0 20px}
+#vz-library #path136 button{padding:7px 13px;font-size:12px;flex-shrink:0}
+#vz-library #path136 button:nth-child(3){flex-shrink:1}
+#vz-library #path136 button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+#vz-library .vp-card.drag136{opacity:.45}
+.vp-cover img{-webkit-user-drag:none}
+#vz-library .dialog136 footer{display:flex;justify-content:flex-end;margin-top:18px;opacity:1}
+#vz-library .field136,#vz-library .dialog136 b{display:block;font:550 12px system-ui}
+#vz-library .field136 :is(input,select){width:100%;margin:6px 0 14px;background:var(--field);border:0;border-radius:10px;padding:10px;color:inherit;font:14px system-ui}
+#vz-library .sw136{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#vz-library .sw136 button,#vz-library .sw136 input[type=color]{padding:0;width:26px;height:26px;margin:0;border-radius:50%;border:0;background:var(--dot);overflow:hidden;cursor:pointer}
+#vz-library .sw136 button[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:2px}
+.sw136 input::-webkit-color-swatch-wrapper{padding:0}
+.sw136 input::-webkit-color-swatch{border:0}
+.sw136 input{outline:1px dashed var(--fg);outline-offset:2px}
+#vz-library .dialog136 p{overflow-wrap:anywhere}
+#vz-library #vp-menu{max-height:calc(100dvh - 12px);overflow:auto}
+@media(max-width:600px){.folder136{flex-basis:141px}#vz-library #path136 button{padding-inline:9px}}
+
+#vz-library .vp-actions{gap:7px}
+#vz-library .vp-actions button{white-space:nowrap;flex:none;padding-inline:12px;height:38px}
+#vz-library #new136{width:38px;height:38px}
+#vz-library #path136 button,#vz-library .sw136 button{flex:none}
+#vz-library #path136 button:nth-child(3){flex:0 1 auto}
+#vz-library .dialog136{width:min(370px,90vw)}
+#vz-library .dialog136 .art136{margin-bottom:18px}
+#vz-library .dialog136 .sw136{gap:8px}
+#vz-library .vp-card[draggable=true]{-webkit-user-drag:element}
+#vz-library .vp-card .vp-cover{cursor:grab}
+#vz-library .vp-card .vp-cover:active{cursor:grabbing}
+#vz-library .vp-sub{overflow-wrap:anywhere}
+#vz-library .face136 span{width:98px}
+#vz-library .vp-actions button svg{flex-shrink:0}
+#vz-library .vp-prompt form>p{overflow-wrap:anywhere}
+@media(max-width:600px){#vz-library .vp-actions button{padding-inline:9px}}
+</style>
+</head>
 <body class="in-gallery">
 <canvas id="viz-extent"></canvas><div id="c"></div>
 <canvas id="ov"></canvas>
@@ -1335,6 +1391,7 @@ body.mask131:is(.in-static,.in-tool) :is(#ov,#sov){background:repeating-conic-gr
  <div class="vp-wrap">
   <header><div><h1 id="vz-title">Recientes</h1><p id="vp-note">Proyectos guardados en este navegador</p></div>
    <div class="vp-actions">
+    <button id="new136" aria-label="Nueva carpeta" title="Nueva carpeta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 10.5v6m-3-3h6"/></svg></button>
     <button id="vp-store86" hidden>Guardar</button>
     <button id="vp-as86" hidden>Guardar como…</button>
     <button id="vp-save" hidden>Descargar .vizuals</button>
@@ -1343,6 +1400,8 @@ body.mask131:is(.in-static,.in-tool) :is(#ov,#sov){background:repeating-conic-gr
    </div><button id="vp-close" aria-label="Cerrar recientes">×</button>
   </header>
   <p id="vp-tip86" hidden></p><p role="status" id="vp-msg" hidden></p>
+  <div id="shelf136" aria-label="Carpetas" hidden></div>
+  <div id="path136" role="group" aria-label="Ubicación" hidden></div>
   <div id="vp-grid"></div>
   <footer>Las copias locales se pierden si borras los datos del sitio. Descarga un archivo .vizuals para conservar tu proyecto o llevarlo a otro equipo.</footer>
  </div>
@@ -12900,6 +12959,11 @@ function put(card,data){
  return transaction(['cards','projects'],true,(a,b)=>{
    const req=a.get(card.id);
    req.onsuccess=()=>{
+     if(req.result)card.folder136=req.result.folder136||'';
+     else if(card.draft86&&card.base86){
+       const parent=a.get(card.base86);
+       parent.onsuccess=()=>{if(parent.result){card.folder136=parent.result.folder136||'';a.put(card,card.id)}}
+     }
      const old=new Set(req.result?.resources||[]);
      for(const k of old)if(!files.has(k))b.delete(k);
      for(const [k,v] of files)if(!old.has(k))b.put(v,k);
@@ -13266,13 +13330,174 @@ async function run(action){
  try{await action()}catch(e){note(e.message||'No se pudo completar la operación.')}
  finally{busy=false;modal.removeAttribute('aria-busy')}
 }
-function ask(card,remove=false){
+const folderKey136=':folders-v1',shelf136=$('shelf136'),path136=$('path136');
+let folders136=[],current136='*',drag136=null;
+const folder136=id=>folders136.find(f=>f.id===id);
+const location136=card=>folder136(card?.folder136)?.id||'';
+const label136=id=>folder136(id)?.name||'Sin carpeta';
+const colors136=['#6287ef','#9265df','#d35a99','#ed6656','#e89c31','#65af68','#269f9e','#788298'];
+function icon136(f){
+ const art=el('div','art136');
+ art.innerHTML='<div class="back136"></div><div class="sheet136"></div><div class="face136"><span></span></div>';
+ updateIcon136(art,f);return art
+}
+function updateIcon136(art,f){
+ const parts=f.color.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+ art.style.setProperty('--folder',f.color);
+ art.style.color=parts[0]*.2126+parts[1]*.7152+parts[2]*.0722>.18?'#131419':'#fff';
+ const text=art.querySelector('span');text.textContent=f.tag; text.style.fontSize=(f.tag.length>8?10:f.tag.length>5?12:f.tag.length>4?16:21)+'px'
+}
+function dialog136(title){
+ const box=el('dialog','vp-prompt dialog136'),form=el('form'),foot=el('footer');
+ form.append(el('h2','',title));box.append(form);modal.append(box);
+ function show(label,danger=false){
+  const cancel=el('button','','Cancelar'),ok=el('button','',label);
+  if(danger)ok.classList.add('danger99');
+  cancel.type='button';cancel.onclick=()=>box.close();foot.append(cancel,ok);form.append(foot);
+  form.onsubmit=e=>{e.preventDefault();box.close('yes')};
+  return new Promise(resolve=>{
+   box.onclose=()=>{box.remove();resolve(box.returnValue==='yes')};
+   box.showModal();(danger?cancel:form.querySelector('input,select')||cancel).focus()
+  })
+ }
+ return {form,show}
+}
+function labeled136(text,input){
+ const label=el('label','field136',text);label.append(input);return label
+}
+function destinations136(selected){
+ const sel=el('select','where136');
+ for(const f of [{id:'',name:'Sin carpeta'},...folders136])sel.add(new Option(f.name,f.id));
+ sel.value=folder136(selected)?selected:'';return sel
+}
+async function edit136(old,remove=false){
+ const {form,show}=dialog136(remove?'¿Eliminar carpeta?':old?'Editar carpeta':'Nueva carpeta');
+ const f=old?{...old}:{id:uid(),name:'',color:colors136[folders136.length%8],tag:''};
+ if(remove){
+   form.append(el('p','','Los proyectos de «'+f.name+'» pasarán a Sin carpeta. Se conservarán todos los archivos.'));
+   if(!await show('Eliminar carpeta',true))return
+ }else{
+   const art=icon136(f),name=el('input'),tag=el('input'),color=el('input'),sw=el('div','sw136');
+   name.required=true;name.maxLength=48;name.value=f.name;name.placeholder='Nombre de carpeta';
+   name.oninput=()=>name.setCustomValidity(!name.value.trim()?'Escribe un nombre':folders136.some(o=>o.id!==f.id&&o.name.toLowerCase()===name.value.trim().toLowerCase())?'Ya tienes una carpeta con ese nombre':'');
+   tag.maxLength=18;tag.value=f.tag;tag.placeholder='Iniciales, emoji o texto';
+   tag.oninput=()=>{f.tag=tag.value.trim();updateIcon136(art,f)};
+   color.type='color';color.value=f.color;color.title='Color personalizado';color.setAttribute('aria-label',color.title);
+   function choose(c){
+     f.color=color.value=c;updateIcon136(art,f);
+     for(const b of sw.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.title===c))
+   }
+   for(const c of colors136){
+     const b=el('button');b.type='button';b.title=c;b.style.setProperty('--dot',c);b.onclick=()=>choose(c);sw.append(b)
+   }
+   color.oninput=()=>choose(color.value);sw.append(color);choose(f.color);
+   form.append(art,labeled136('Nombre',name),labeled136('Texto central · opcional',tag),el('b','','Color'),sw);
+   if(!await show(old?'Guardar':'Crear carpeta'))return;
+   f.name=name.value.trim()
+ }
+ await transaction(['projects','cards'],true,(p,c)=>{
+   const q=p.get(folderKey136);
+   q.onsuccess=()=>{
+    const all=q.result||[],i=all.findIndex(o=>o.id===f.id);
+    if(remove){
+      if(i!==-1)all.splice(i,1);
+      const scan=c.openCursor();scan.onsuccess=()=>{const row=scan.result;if(!row)return;
+        const card=row.value;if(card.folder136===f.id){card.folder136='';row.update(card)}row.continue()}
+    }else if(i===-1)all.push(f);else all[i]=f;
+    p.put(all,folderKey136)
+   }
+ });
+ if(remove&&current136===f.id)current136='';
+ await list()
+}
+async function move136(card,destination){
+ if(destination===location136(card))return;
+ let moved=false;
+ await transaction(['cards','projects'],true,(c,p)=>{
+   const q=c.get(card.id),folders=p.get(folderKey136);
+   folders.onsuccess=()=>{
+    if(!q.result||destination&&!(folders.result||[]).some(f=>f.id===destination))return;
+    c.put({...q.result,folder136:destination},card.id);moved=true
+   }
+ });
+ if(!moved){await list();throw Error('La carpeta o el proyecto ya no está disponible.')}
+ const live=sessions[card.mode]?.card;
+ if(live?.id===card.id)live.folder136=destination;
+ await list();note('«'+card.name+'» se movió a '+label136(destination)+'.')
+}
+async function moveDialog136(card){
+ if(!folders136.length){await edit136();if(!folders136.length)return;return move136(card,folders136[0].id)}
+ const {form,show}=dialog136('Mover a…'),sel=destinations136(location136(card));
+ form.append(el('p','',card.name),labeled136('Carpeta de destino',sel));
+ if(await show('Mover'))await move136(card,sel.value)
+}
+function drop136(node,id){
+ node.ondragover=e=>{
+   if(!drag136||busy)return;
+   e.preventDefault();e.dataTransfer.dropEffect='move';node.classList.add('over136')
+ };
+ node.ondragleave=e=>{if(!node.contains(e.relatedTarget))node.classList.remove('over136')};
+ node.ondrop=e=>{
+   if(!drag136)return;e.preventDefault();e.stopPropagation();
+   const card=drag136;drag136=null;node.classList.remove('over136');run(()=>move136(card,id))
+ }
+}
+function openFolder136(id){
+ if(busy)return;
+ current136=id;menu.hidden=true;note();run(()=>list())
+}
+function renderFolders136(cards){
+ const counts=new Map();for(const c of cards){const id=location136(c);counts.set(id,(counts.get(id)||0)+1)}
+ if(current136!=='*'&&!folder136(current136))current136='';
+ const scroll=shelf136.scrollLeft;shelf136.replaceChildren();path136.replaceChildren();
+ $('new136').disabled=!db;
+ for(const f of folders136){
+   const tile=el('article','folder136'),open=el('button','open136'),more=el('button','more136','•••');
+   const count=counts.get(f.id)||0;
+   open.title=f.name;open.onclick=()=>openFolder136(f.id);open.setAttribute('aria-pressed',String(f.id===current136));
+   open.append(icon136(f),el('strong','',f.name),el('small','',count+(count===1?' proyecto':' proyectos')));
+   more.title='Opciones de '+f.name;more.setAttribute('aria-label',more.title);
+   function editMenu(e){
+     e.preventDefault();menu.replaceChildren();
+     const edit=el('button','','Editar carpeta'),del=el('button','vp-danger','Eliminar carpeta');
+     edit.onclick=()=>run(()=>edit136(f));del.onclick=()=>run(()=>edit136(f,true));menu.append(edit,del);position136(more,e)
+   }
+   more.onclick=editMenu;tile.oncontextmenu=editMenu;
+   tile.append(open,more);shelf136.append(tile);drop136(tile,f.id)
+ }
+ shelf136.hidden=path136.hidden=!folders136.length;shelf136.scrollLeft=scroll;
+ for(const [id,name] of [['*','Todos'],['','Sin carpeta'],...(folder136(current136)?[[current136,label136(current136)]]:[])]){
+   const b=el('button','',name);b.title=name;b.setAttribute('aria-pressed',String(id===current136));
+   b.onclick=()=>openFolder136(id);path136.append(b);if(!id)drop136(b,'')
+ }
+}
+function position136(button,e){
+ menu.hidden=false;
+ const r=button.getBoundingClientRect(),mouse=e?.type==='contextmenu'&&(e.clientX||e.clientY);
+ const w=menu.offsetWidth,h=menu.offsetHeight,x=mouse?e.clientX:r.right-w,y=mouse?e.clientY:r.bottom+4;
+ menu.style.left=Math.max(6,Math.min(innerWidth-w-6,x))+'px';
+ menu.style.top=Math.max(6,y+h+6<=innerHeight?y:(mouse?y:r.top)-h-4)+'px';
+ menu.firstChild.focus({preventScroll:true})
+}
+$('new136').onclick=()=>run(()=>edit136());
+shelf136.onscroll=()=>menu.hidden=true;
+shelf136.ondragover=e=>{
+ if(!drag136)return;
+ const r=shelf136.getBoundingClientRect();
+ if(e.clientX<r.left+30)shelf136.scrollLeft-=24;
+ else if(e.clientX>r.right-30)shelf136.scrollLeft+=24
+};
+function ask(card,remove=false,destination=null){
  const box=el('dialog','vp-prompt'),title=el('h2','',remove?'¿Eliminar este proyecto?':'Nombre del proyecto');
  const form=el('form'),field=el('input'),cancel=el('button','','Cancelar'),ok=el('button','',remove?'Eliminar':'Guardar');
  if(remove)ok.classList.add('danger99');
  field.maxLength=80;field.value=card.name;field.required=true;field.setAttribute('aria-label','Nombre');
  cancel.type='button';cancel.onclick=()=>box.close();
  form.append(title,remove?el('p','','Se eliminará «'+card.name+'» de este navegador.'):field,cancel,ok);
+ if(destination&&folders136.length){
+  const where=destinations136(destination.id);cancel.before(labeled136('Guardar en',where));
+  where.onchange=()=>destination.id=where.value
+ }
  box.append(form);modal.append(box);
  form.onsubmit=e=>{e.preventDefault();box.close('yes')};
  return new Promise(resolve=>{
@@ -13288,7 +13513,7 @@ async function rename(card,remove=false){
   if(session?.card?.id===card.id){session.card=null;status('')}
  }else{
   card.name=n;
-  await transaction(['cards'],true,a=>a.put(card,card.id));
+  await transaction(['cards'],true,a=>{const req=a.get(card.id);req.onsuccess=()=>{if(req.result)a.put({...req.result,name:n},card.id)}});
   if(session?.card?.id===card.id)session.card=card
  }
  await list()
@@ -13305,20 +13530,17 @@ async function project(card){
  });
  return {...body,photos:{...photos},assets}
 }
-function options(card,button){
+function options(card,button,event){
  menu.replaceChildren();
  function item(label,fn,cls){
   const b=el('button',cls,label);b.onclick=()=>run(fn);menu.append(b)
  }
+ item('Mover a…',()=>moveDialog136(card));
  item('Cambiar nombre',()=>rename(card));
  item('Duplicar',async()=>{const copy={...card,id:uid(),draft86:false,base86:null,time:Date.now(),name:filename(card.name+' · Copia')};await put(copy,await project(card));await list()});
  item('Descargar .vizuals',async()=>download(card,await project(card)));
  item('Eliminar',()=>rename(card,true),'vp-danger');
- menu.hidden=false;
- const r=button.getBoundingClientRect();
- menu.style.left=Math.max(6,r.right-menu.offsetWidth)+'px';
- menu.style.top=(r.bottom+menu.offsetHeight+8>innerHeight?r.top-menu.offsetHeight-4:r.bottom+4)+'px';
- menu.firstChild.focus()
+ position136(button,event)
 }
 function tile(card){
  const node=el('article','vp-card'),cover=el('button','vp-cover'),meta=el('div','vp-meta'),info=el('div');
@@ -13332,14 +13554,27 @@ function tile(card){
  info.append(title,el('div','vp-sub',date));
  const more=el('button','vp-more','•••');more.setAttribute('aria-label','Opciones de '+card.name);
  more.onclick=()=>options(card,more);
+ node.oncontextmenu=e=>{e.preventDefault();options(card,more,e)};
+ node.draggable=true;
+ if(cover.querySelector('img'))cover.querySelector('img').draggable=false;
+ node.ondragstart=e=>{
+   if(busy){e.preventDefault();return}
+   menu.hidden=true;drag136=card;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',card.name);
+   node.classList.add('drag136')
+ };
+ node.ondragend=()=>{drag136=null;node.classList.remove('drag136');modal.querySelectorAll('.over136').forEach(n=>n.classList.remove('over136'))};
+ if(current136==='*'&&location136(card))info.lastChild.textContent+=' · '+label136(card.folder136);
  meta.append(info,more);node.append(cover,meta);return node
 }
 async function list(){
  grid.replaceChildren();
  const cards=db?(await get('cards')).sort((a,b)=>b.time-a.time):[];
+ folders136=db?await get('projects',folderKey136)||[]:[];
+ renderFolders136(cards);
+ const visible136=cards.filter(c=>current136==='*'||location136(c)===current136);
  const live=sessions[active()]?.card;
  const parent=live?.draft86&&cards.find(c=>c.id===live.base86);
- for(const card of cards){
+ for(const card of visible136){
   const node=tile(card);
   if(card.id===(parent||live)?.id){
    node.dataset.active88='Abierto';node.querySelector('.vp-cover').setAttribute('aria-current','true')
@@ -13348,9 +13583,10 @@ async function list(){
   }
   grid.append(node)
  }
- if(!cards.length){
+ if(!visible136.length){
   const empty=el('div','vp-empty');
-  empty.append(el('strong','',db?'Aquí aparecerán tus diseños':'Guardado local no disponible'),el('span','',db?'Edita un fondo en Studio o Statics y se guardará automáticamente.':'Puedes seguir abriendo y descargando archivos .vizuals.'));
+  if(folders136.length)empty.append(el('strong','',current136&&current136!=='*'?'Carpeta vacía':'Sin proyectos aquí'),el('span','','En Todos, arrastra un proyecto a una carpeta o usa «Mover a…».'));
+  else empty.append(el('strong','',db?'Aquí aparecerán tus diseños':'Guardado local no disponible'),el('span','',db?'Edita un fondo en Studio o Statics y se guardará automáticamente.':'Puedes seguir abriendo y descargando archivos .vizuals.'));
   grid.append(empty)
  }
  $('vp-note').textContent=cards.length?cards.length+(cards.length===1?' proyecto guardado':' proyectos guardados')+' en este navegador':'Proyectos de Studio y Statics';
@@ -13365,15 +13601,16 @@ async function save86(copy){
  await flush();await ready;await list();if(!db)return note(unavailable);
  const old=sessions[mode]?.card,id=old?.draft86?old.base86:old?.id;
  const base=id?await get('cards',id):null;
- const name=(!copy&&base)?base.name:await ask({name:filename((old?.name||modes[mode]).slice(0,72)+(copy&&old?' · Copia':''))});
+ const destination={id:folder136(current136)?current136:current136==='*'?location136(base||old):''};
+ const name=(!copy&&base)?base.name:await ask({name:filename((old?.name||modes[mode]).slice(0,72)+(copy&&old?' · Copia':''))},false,destination);
  if(!name)return;
- const snap=snapshot(mode),card={id:!copy&&base?base.id:uid(),mode,name,time:Date.now(),thumb:preview(mode)};
+ const snap=snapshot(mode),card={id:!copy&&base?base.id:uid(),folder136:!copy&&base?location136(base):destination.id,mode,name,time:Date.now(),thumb:preview(mode)};
  await put(card,snap.data());
  sessions[mode]={card,key:snap.key};
  if(old?.draft86&&(!copy||base)){
   await transaction(['cards','projects'],true,(a,b)=>{a.delete(old.id);b.delete(old.id);for(const key of old.resources||[])b.delete(key)})
  }
- await list();note('Guardado en este navegador · '+name);status('Guardado','saved')
+ current136=location136(card);await list();note('Guardado en '+label136(current136)+' · '+name);status('Guardado','saved')
 }
 $('vp-store86').onclick=()=>run(()=>save86(false));
 $('vp-as86').onclick=()=>run(()=>save86(true));
@@ -13389,7 +13626,7 @@ nav.onclick=e=>{
  modal.showModal();modal.scrollTop=0;nav.classList.add('on');
  run(async()=>{const saved=await flush();await ready;await list();if(!db||saved===false)note(unavailable)})
 };
-modal.onclose=()=>{menu.hidden=true;nav.classList.remove('on')};
+modal.onclose=()=>{current136='*';drag136=null;menu.hidden=true;nav.classList.remove('on')};
 modal.oncancel=e=>{if(!menu.hidden||loading){menu.hidden=true;e.preventDefault()}};
 modal.onscroll=()=>menu.hidden=true;
 modal.onpointerdown=e=>{if(!menu.contains(e.target))menu.hidden=true};
